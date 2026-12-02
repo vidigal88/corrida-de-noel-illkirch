@@ -2,8 +2,9 @@
 
 import csv
 import re
-import subprocess
+
 from pypdf import PdfReader
+from workbooks import ranked_count
 
 FIELDS = [
     "year",
@@ -57,13 +58,7 @@ def write_manifest(root, inventory, archive_url):
                 assert re.search(rf"{count}\s+\d", last)
             elif path.suffix == ".xls":
                 source = "XLS"
-                check = (
-                    'x <- readxl::read_excel(commandArgs(TRUE)[1],col_types="text");'
-                    "stopifnot(all(as.integer(x[[1]]) == seq_len(nrow(x))));cat(nrow(x))"
-                )
-                count = ranked = int(
-                    subprocess.check_output(["Rscript", "-e", check, str(path)])
-                )
+                count = ranked = ranked_count(path)
             else:
                 raise ValueError(f"Unexpected result file {path}")
             records.append(

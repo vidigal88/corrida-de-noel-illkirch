@@ -1,11 +1,18 @@
 """Collect published 5 km and 10 km rankings for the 2001–2025 Illkirch archive."""
 
-import re, csv, tempfile, subprocess, argparse
-from build_manifest import write_manifest
+import argparse
+import csv
+import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urljoin, urlparse, parse_qs, urlencode
+from urllib.parse import parse_qs, urljoin, urlparse
+
+import requests
+from build_manifest import write_manifest
 from lxml import html
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+from workbooks import split_2025
 
 BASE = "https://www.le-sportif.com/ResultsDetail/ResultsHistory.aspx?EventResultsID=5"
 
@@ -18,34 +25,26 @@ def doc(raw):
     return html.fromstring(raw.decode("utf-8-sig"))
 
 
-def fetch(url, jar, params=None):
-    cmd = [
-        "curl",
-        "-fsSL",
-        "-H",
-        "Accept-Language: fr",
-        "--retry",
-        "3",
-        "--max-time",
-        "60",
-        "-b",
-        str(jar),
-        "-c",
-        str(jar),
-    ]
-    if params is not None:
-        cmd += [
-            "--data-binary",
-            "@-",
-            "-H",
-            "Content-Type: application/x-www-form-urlencoded",
-        ]
-    return subprocess.run(
-        cmd + [url],
-        input=urlencode(params).encode() if params else None,
-        stdout=subprocess.PIPE,
-        check=True,
-    ).stdout
+def archive_session():
+    session = requests.Session()
+    session.headers["Accept-Language"] = "fr"
+    retries = Retry(
+        total=3,
+        backoff_factor=0.5,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods={"GET", "POST"},
+    )
+    session.mount("https://", HTTPAdapter(max_retries=retries))
+    return session
+
+
+def fetch(url, session, params=None):
+    if params is None:
+        response = session.get(url, timeout=60)
+    else:
+        response = session.post(url, data=params, timeout=60)
+    response.raise_for_status()
+    return response.content
 
 
 def discover(raw):
@@ -82,10 +81,9 @@ def collect(event, root):
     folder.mkdir(exist_ok=True)
     name = folder / (km + "km")
     path = name.with_suffix(".csv")
-    with tempfile.TemporaryDirectory() as tmp:
-        jar = Path(tmp) / "cookies"
+    with archive_session() as session:
         if kind == "file":
-            raw = fetch(url, jar)
+            raw = fetch(url, session)
             ext = (
                 ".pdf"
                 if raw.startswith(b"%PDF")
@@ -100,26 +98,16 @@ def collect(event, root):
             if km == "combined":
                 if date != "2025-12-07":
                     raise ValueError(f"Unexpected combined event {date}")
-                path = Path(tmp) / ("combined" + ext)
-                path.write_bytes(raw)
-                subprocess.run(
-                    [
-                        "Rscript",
-                        str(Path(__file__).with_name("split_2025.R")),
-                        str(path),
-                        str(folder),
-                    ],
-                    check=True,
-                )
+                split_2025(raw, folder, date)
             else:
                 name.with_suffix(ext).write_bytes(raw)
             return
-        detail = doc(fetch(url, jar))
+        detail = doc(fetch(url, session))
         link = detail.xpath(
             '//a[contains(@href,"ResultsHistoryDetail_List.aspx") and not(contains(@href,"SRCH"))]'
         )[0]
         listurl = urljoin(url, link.get("href"))
-        raw = fetch(listurl, jar)
+        raw = fetch(listurl, session)
         records = []
         ids = set()
         while True:
@@ -174,7 +162,7 @@ def collect(event, root):
                 ],
                 __EVENTARGUMENT="",
             )
-            raw = fetch(listurl, jar, params)
+            raw = fetch(listurl, session, params)
         assert exp == len(records), (date, km, exp, len(records))
         with path.with_suffix(".part").open("w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
@@ -205,8 +193,8 @@ def main():
     root.mkdir(exist_ok=True, parents=True)
     if any(root.iterdir()):
         parser.error("Choose an empty directory for a fresh download.")
-    with tempfile.TemporaryDirectory() as tmp:
-        inventory = discover(fetch(BASE, Path(tmp) / "cookies"))
+    with archive_session() as session:
+        inventory = discover(fetch(BASE, session))
     if not inventory:
         raise ValueError("No matching archive entries")
 
