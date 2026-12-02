@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+/data/illkirch/20??-??-??/
+/data/illkirch-rebuild/
