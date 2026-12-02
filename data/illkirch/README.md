@@ -25,3 +25,33 @@ python3 -m venv .venv
 ## Original collection code
 
 The [scripts from the first collection on 2 December 2026](https://github.com/vidigal88/corrida-de-noel-illkirch/tree/cbeb7391dfe58f2689eda5c64c06706f35b8cbc6/data/illkirch/scripts/original_run) are preserved in Git history.
+
+## Prepare and analyze the results
+
+After downloading the source files, run these commands from the project root using the same Python environment:
+
+```sh
+.venv/bin/python data/illkirch/scripts/prepare_results.py
+.venv/bin/python data/illkirch/scripts/analyze_50min.py
+```
+
+The first command reads the manifest and each downloaded CSV, XLS and PDF. It writes one row per result to `data/processed/results.csv`. The output is ignored by Git because it contains published names. Use `--input` and `--output` to choose different paths.
+
+The preparation steps are:
+
+1. Read web and 2025 CSV files, the first sheet of each distance-specific XLS, and the text layout of each PDF. PDF columns are extracted from their printed positions. The published PDF name is kept as a single field, and PDF clubs are left empty because that field has not been reliably extracted.
+2. Keep the published race date, distance, rank, time, sex, category, name, club where extracted, bib, source file and source URL. Convert times to seconds including fractional seconds. Zero times have no valid seconds value. Withdrawal text remains in the original time field.
+3. Map M/Homme to M and F/Femme to F. Remove a final H or F from category codes only when it matches the recorded sex. Other published labels remain as they appear, apart from uppercasing. Labels such as V1, VET 1 and M1 are not assumed to describe identical age ranges.
+4. Check the row and numeric rank totals against each manifest entry and reject duplicate numeric ranks. Report unparsed or zero times and missing or unrecognized sex values.
+
+The current data has 40,189 rows across 39 races, including three withdrawals, six zero times, nine rows with missing sex, and 13 with missing category. The two 2016 races have different race dates, so the deferred edition remains distinct. Archive coverage and excluded distances are described above. The source files and manifest remain the reference for fields that the pipeline does not extract.
+
+## 50-minute 10 km comparison
+
+The second command produces `data/processed/50min_10km.csv`. Each race has an overall row, rows by recorded sex, and rows for each recorded sex and age-category combination. A hypothetical 50-minute runner is placed after all runners with a valid published time strictly below 50 minutes. The two position columns show the first and last possible positions when recorded times equal 50 minutes. Ranked finishers with missing or zero times count in the field size but not in the estimated position. Three unranked withdrawals are excluded.
+
+`top_percentile` expresses the proportion of existing finishers with valid times who were faster than 50 minutes, plus half the proportion who finished in exactly 50 minutes. It is calculated as `100 × (faster + 0.5 × tied) / valid times` and rounded to two decimal places. A lower value indicates a better relative performance. The hypothetical runner is excluded from the denominator. The percentile and positions are blank when a group has no valid times. Finishers without a recorded sex or category contribute to the overall group but cannot contribute to the corresponding missing group.
+
+The calculation uses the published time available in each source. Timing conventions can differ by edition, and a time-based position can differ from an official rank when chip and gun times are treated differently. Positions are hypothetical and are not an official ranking. Age-category labels and rules may change between editions, so comparisons should retain the published label and year.
+
+For example, the 2024 10 km had 1,280 ranked finishers. A 50-minute time would be placed 494th before any runners with an equal published time, with a top percentile of 38.52. The output also gives the range for ties and positions within each age-category and sex group. Field sizes allow positions to be interpreted in context.

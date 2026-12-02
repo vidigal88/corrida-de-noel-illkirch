@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 /data/illkirch/20??-??-??/
 /data/illkirch-rebuild/
+/data/processed/results.csv
