@@ -8,6 +8,31 @@ In every edition from 2021 to 2025, the women's share was higher in the 5 km tha
 
 The 5 km also included a higher share in the combined published MI, CA and JU categories in 2025: 82 of 876 finishers (9.4%), compared with 41 of 1,752 (2.3%) in the 10 km. These categories provide a comparison of the younger part of the fields, rather than a precise age distribution. For 2025, seniors (SE) accounted for 339 of 876 (38.7%) in the 5 km and 769 of 1,752 (43.9%) in the 10 km. Race distance may appeal to different groups, but results do not reveal participants' motivations or the demographics of people who registered but did not finish. Category definitions and course eligibility can change by year.
 
+### Do the differences recur across editions?
+
+On **all 15 race dates with both distances** (2009–2025), the 5 km had a higher share of women and a higher share of finishers in the minimes, cadets and juniors categories. The median within-date gap was **15.7 percentage points for women** and **10.7 points for the younger categories**. Each date has equal weight. These are two marginal comparisons. They do not establish that the age difference persists within every sex or that individuals preferred a particular race. Course eligibility can also affect the age mix.
+
+Use a **two-sided exact paired sign test** for each comparison. Pair the races held on the same day, subtract the 10 km share from the 5 km share and count the positive and negative differences. Under the null, either sign is equally likely on a date with unequal shares. With 15 positive differences and no ties, the two-sided probability is 2 / 2¹⁵ = 0.000061 for each measure (0.000122 each after a Bonferroni adjustment for two comparisons). The test assumes independent signs across editions. Returning runners and persistent event rules can make successive editions similar, so the p-values are conditional on that assumption. The 15 observed gaps directly describe this archive. [NIST sign test methodology](https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/signtest.htm)
+
+### How did each field change?
+
+Each entry below is the median of five edition-specific percentages. Both distances use exactly the same years. This gives a small race as much weight as a large one.
+
+| Share of finishers | Distance | 2009, 2011, 2012, 2013, 2014 | 2021, 2022, 2023, 2024, 2025 |
+| --- | --- | ---: | ---: |
+| Women | 5 km | 44.2% | 49.5% |
+| Women | 10 km | 22.9% | 38.3% |
+| Minimes, cadets and juniors | 5 km | 11.2% | 12.1% |
+| Minimes, cadets and juniors | 10 km | 2.1% | 2.2% |
+
+Women's representation increased in both races, with the larger increase in the 10 km. Across all available dates the median of the slopes between pairs of editions was +6.2 percentage points per decade for the 5 km (2009–2025) and +10.6 for the 10 km (2001–2025). The younger share varied between editions, especially in the 5 km, but its five-edition median changed little in either race.
+
+The recent adult categories show a different shift. Among finishers with a recorded category, the **senior** share rose from 24.5% in 2021 to 38.7% in 2025 for the 5 km, and from 27.0% to 43.9% for the 10 km. The **masters** share fell from 49.8% to 45.4% for the 5 km and from 68.6% to 48.5% for the 10 km. These comparisons use the recent M0–M10 labels. Historical veteran codes and modern masters codes can cover different age ranges.
+
+![Women's and younger finishers' shares by distance and race date](../processed/demography_by_edition.png)
+
+**Audit and reproduction.** The published demographic figures above for 2024–2025 agree with the prepared results. The demographic script reconciles each category count and the race-level sex totals against ranked rows. Across 40,186 ranked finishes, nine lack sex and 13 lack an age category. The denominator for each percentage includes finishers with a known value for that characteristic. The younger group includes MI, CA and JU and the earlier labels CADET, CADETTE and JUNIOR. Espoirs remain a separate category. Both 2016 dates count as distinct editions. Run `.venv/bin/python scripts/analyze_demographics.py` from the repository root to reproduce the tests, chart and [edition-level counts and denominators](../processed/demography_by_edition.csv).
+
 ## How did a 50-minute 10 km compare?
 
 | Race date | Ranked finishers | Share faster than 50 minutes, with half of ties | Median published time |
