@@ -32,8 +32,11 @@ After downloading the source files, run these commands from the project root usi
 
 ```sh
 .venv/bin/python scripts/prepare_results.py
-.venv/bin/python scripts/analyze_50min.py
-.venv/bin/python scripts/analyze_50min.py --distance 5
+.venv/bin/python scripts/analyze_target_time.py
+.venv/bin/python scripts/analyze_target_time.py --distance 5
+.venv/bin/python scripts/compare_races.py
+.venv/bin/python scripts/compare_distributions.py
+.venv/bin/python scripts/analyze_podiums.py
 ```
 
 The first command reads the manifest and each downloaded CSV, XLS and PDF. It writes one row per result to `data/processed/results.csv`. The output is ignored by Git because it contains published names. Use `--input` and `--output` to choose different paths.
@@ -56,3 +59,7 @@ The analysis commands produce `data/processed/50min_10km.csv` and `data/processe
 The calculation uses the published time available in each source. Timing conventions can differ by edition, and a time-based position can differ from an official rank when chip and gun times are treated differently. Positions are hypothetical and are not an official ranking. Age-category labels and rules may change between editions, so comparisons should retain the published label and year.
 
 For example, the 2024 10 km had 1,280 ranked finishers. A 50-minute time would be placed 494th before any runners with an equal published time, with a top percentile of 38.52. The output also gives the range for ties and positions within each age-category and sex group. Field sizes allow positions to be interpreted in context.
+
+See the [demographic and finishing-time analysis](analysis.md) for comparisons between the distances, trends over time, and a check of the 2024 chart. The comparison script also writes aggregate race and age-category summaries to `data/processed/`.
+
+The [podium analysis](podium_analysis.md) compares the first three women and men for both distances across earlier and recent editions. Its script writes the per-edition podium times and period medians to `data/processed/`.
