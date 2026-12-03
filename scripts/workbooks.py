@@ -49,13 +49,22 @@ def csv_value(column, cell):
 
 def split_2025(raw, folder, date):
     with xlrd.open_workbook(file_contents=raw, on_demand=True) as book:
-        for km in (5, 10):
-            sheet = book.sheet_by_name(f"{km} Km")
+        for km, sheet_name in (
+            (5, "5 Km"),
+            (10, "10 Km"),
+            (21, "Semi-marathon"),
+        ):
+            sheet = book.sheet_by_name(sheet_name)
             headers = [header.strip() for header in sheet.row_values(0)]
+
             if headers != list(COLUMNS_2025):
-                raise ValueError(f"Unexpected columns in {sheet.name}: {headers}")
+                raise ValueError(
+                    f"Unexpected columns in {sheet.name}: {headers}"
+                )
+
             columns = list(COLUMNS_2025.values())
             path = folder / f"{km}km.csv"
+
             with path.with_suffix(".part").open(
                 "w", encoding="utf-8", newline=""
             ) as stream:
@@ -63,10 +72,12 @@ def split_2025(raw, folder, date):
                     stream, quoting=csv.QUOTE_STRINGS, lineterminator="\n"
                 )
                 writer.writerow(["race_date", "distance_km", *columns])
+
                 for index in range(1, sheet.nrows):
                     values = [
                         csv_value(col, cell)
                         for col, cell in zip(columns, sheet.row(index))
                     ]
                     writer.writerow([date, km, *values])
+
             path.with_suffix(".part").replace(path)

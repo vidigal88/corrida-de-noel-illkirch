@@ -8,9 +8,8 @@ from pathlib import Path
 
 from adult_cohort import confirmed_adult
 
-INPUT = Path("data/processed/results.csv")
+INPUT  = Path("data/processed/results.csv")
 OUTPUT = Path("data/processed/race_comparison.csv")
-
 
 def main():
     groups = defaultdict(list)
@@ -30,7 +29,12 @@ def main():
         for (date, distance), rows in sorted(groups.items()):
             sexes = Counter(row["sex"] for row in rows)
             times = [Decimal(row["time_seconds"]) for row in rows if row["time_seconds"]]
-            target = 1500 if distance == "5" else 3000
+            targets = {
+                        "5": Decimal("1500"),
+                        "10": Decimal("3000"),
+                        "21": Decimal("6329.25"),
+                    }
+            target = targets[distance]
             faster = sum(time < target for time in times)
             tied = sum(time == target for time in times)
             known = sexes["F"] + sexes["M"]

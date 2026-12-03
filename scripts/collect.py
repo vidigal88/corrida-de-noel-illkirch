@@ -1,4 +1,4 @@
-"""Collect published 5 km and 10 km rankings for the 2001–2025 Illkirch archive."""
+"""Collect published 5 km, 10 km and Semi-Marathon rankings for the 2001–2025 Illkirch archive."""
 
 import argparse
 import csv
@@ -61,13 +61,18 @@ def discover(raw):
         )
         label = clean(a)
         key = re.sub(r"\s", "", label.lower())
-        if key not in ["5km", "10km", "touslesrésultats"]:
+        if key not in ["5km", "10km", "semi-marathon", "touslesrésultats"]:
             continue
         url = urljoin(BASE, a.get("href"))
         inventory.append(
             dict(
                 date=date,
-                km=key.replace("km", "") if key != "touslesrésultats" else "combined",
+                km={
+                    "5km": "5",
+                    "10km": "10",
+                    "semi-marathon": "21",
+                    "touslesrésultats": "combined",
+                }[key],
                 url=url,
                 kind="file" if "With_File_" in a.get("id") else "web",
             )

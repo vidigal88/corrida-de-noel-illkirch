@@ -37,20 +37,24 @@ def age_check(results):
         return (100 * women / (women + men + possible_men),
                 100 * (women + possible_women) / (women + men + possible_women))
 
-    gaps = []
-    for day, km in sorted(counts):
-        if km == "5" and (day, "10") in counts:
-            lower_5, _ = women_share_bounds(counts[day, km])
-            _, upper_10 = women_share_bounds(counts[day, "10"])
-            gaps.append(lower_5 - upper_10)
-    print(f"Smallest lower bound on same-day women's share gap across {len(gaps)} dates: {min(gaps):.2f} pp")
+    for first, second in (("5", "10"), ("5", "21"), ("10", "21")):
+        gaps = []
+        for day, km in sorted(counts):
+            if km == first and (day, second) in counts:
+                lower_first, _ = women_share_bounds(counts[day, first])
+                _, upper_second = women_share_bounds(counts[day, second])
+                gaps.append(lower_first - upper_second)
+        if gaps:
+            print(f"{first} km versus {second} km: smallest lower bound on women's share gap "
+                  f"across {len(gaps)} dates: {min(gaps):.2f} pp")
+
 
 
 def clock_check(archive, results):
     with results.open(newline="", encoding="utf-8") as stream:
         ranks = {(row["distance_km"], row["rank"]) for row in csv.DictReader(stream)
                  if row["race_date"] == "2025-12-07" and row["rank"].isdigit() and confirmed_adult(row)}
-    for km in (5, 10):
+    for km in (5, 10, 21):
         clocks = []
         path = archive / "2025-12-07" / f"{km}km.csv"
         with path.open(newline="", encoding="utf-8") as stream:
@@ -59,9 +63,10 @@ def clock_check(archive, results):
                     clocks.append((seconds(row["time"]), seconds(row["gun_time"])))
         if len(clocks) != sum(distance == str(km) for distance, _ in ranks):
             raise ValueError(f"2025 clock and standardized cohort sizes differ for {km} km")
-        print(km, "km, retained:", len(clocks), "gap >= 25 min:",
-              sum(gun - elapsed >= 1500 for elapsed, gun in clocks))
-        target = km * 300
+        gap = 1200 if km == 21 else 1500
+        print(km, "km, retained:", len(clocks), f"gap >= {gap // 60} min:",
+              sum(gun - elapsed >= gap for elapsed, gun in clocks))
+        target = 6329.25 if km == 21 else km * 300
         for label, times in zip(("Temps", "Temps pistolet"), zip(*clocks)):
             share = 100 * sum((t < target) + 0.5 * (t == target) for t in times) / len(times)
             print(label, "median seconds:", median(times), "top percentile:", round(share, 2))

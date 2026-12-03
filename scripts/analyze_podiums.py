@@ -12,7 +12,8 @@ INPUT = Path("data/processed/results.csv")
 OUTPUT = Path("data/processed/podiums.csv")
 EARLIER = {"2009", "2011", "2012", "2013", "2014"}
 RECENT = {"2021", "2022", "2023", "2024", "2025"}
-
+SHARED_EARLY = {"2017", "2018", "2019"}
+SHARED_RECENT = {"2023", "2024", "2025"}
 
 def main():
     groups = defaultdict(list)
@@ -40,23 +41,54 @@ def main():
     with summary.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["distance_km", "sex", "sex_position", "period", "editions", "median_seconds", "years"])
-        for distance in ("5", "10"):
-            windows = [("earlier", EARLIER), ("recent", RECENT)]
+        for distance in ("5", "10", "21"):
+            windows = [
+                ("shared_early", SHARED_EARLY),
+                ("shared_recent", SHARED_RECENT),
+            ]
+
+            if distance in ("5", "10"):
+                windows.extend([
+                    ("earlier", EARLIER),
+                    ("recent", RECENT),
+                ])
+
             if distance == "10":
-                windows.append(("earliest_10km", set(map(str, range(2001, 2006)))))
+                windows.append(
+                    ("earliest_10km", set(map(str, range(2001, 2006))))
+                )
+
             for sex in ("F", "M"):
                 for position in range(3):
                     for label, years in windows:
                         times = []
+
                         for (date, km, recorded_sex), rows in groups.items():
-                            if date[:4] in years and km == distance and recorded_sex == sex:
+                            if (
+                                date[:4] in years
+                                and km == distance
+                                and recorded_sex == sex
+                            ):
                                 if len(rows) <= position or not rows[position]["time_seconds"]:
-                                    raise ValueError(f"Missing podium time: {date}, {km} km, {sex}")
+                                    raise ValueError(
+                                        f"Missing podium time: {date}, {km} km, {sex}"
+                                    )
                                 times.append(Decimal(rows[position]["time_seconds"]))
+
                         if len(times) != len(years):
-                            raise ValueError(f"Missing edition for {distance} km, {sex}, {label}")
-                        writer.writerow([distance, sex, position + 1, label, len(times),
-                                         statistics.median(times), ", ".join(sorted(years))])
+                            raise ValueError(
+                                f"Missing edition for {distance} km, {sex}, {label}"
+                            )
+
+                        writer.writerow([
+                            distance,
+                            sex,
+                            position + 1,
+                            label,
+                            len(times),
+                            statistics.median(times),
+                            ", ".join(sorted(years)),
+                        ])
     print(f"Wrote {OUTPUT}")
     print(f"Wrote {summary}")
 

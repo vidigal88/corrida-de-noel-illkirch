@@ -28,11 +28,11 @@ def main():
                 key = (row["distance_km"], row["sex"])
                 winners[key].append((date.fromisoformat(row["race_date"]), float(row["time_seconds"])))
 
-    fig, axes = plt.subplots(2, 1, figsize=(10, 7.6), sharex=True)
+    fig, axes = plt.subplots(3, 1, figsize=(10, 10), sharex=True)
     fig.subplots_adjust(left=.10, right=.89, top=.82, bottom=.16, hspace=.45)
     fig.text(.10, .95, "Winning times at the Corrida de Noël", fontsize=23, weight="bold")
     fig.text(.10, .90, "Illkirch-Graffenstaden  ·  First ranked adult in each sex group. Lower times are faster.", fontsize=12)
-    for ax, distance in zip(axes, ("5", "10")):
+    for ax, distance in zip(axes, ("5", "10", "21")):
         for sex, label, color, marker in (("F", "Women", "#006e68", "o"), ("M", "Men", "#a4461b", "s")):
             points = sorted(winners[distance, sex])
             dates, times = zip(*points)
@@ -44,10 +44,10 @@ def main():
                 segments.append((day, seconds))
             ax.plot(*zip(*segments), color=color, marker=marker, markersize=4, linewidth=1.6)
             ax.annotate(f"{label}\n{clock(times[-1])}", (dates[-1], times[-1]),
-                        xytext=(8, 0), textcoords="offset points", va="center", color=color, fontsize=10)
-        ax.set_title(f"{distance} km   ·   {len(dates)} editions   ·   {dates[0].year}–{dates[-1].year}",
+                        xytext=(8, 8 if sex == "F" else -8), textcoords="offset points", va="center", color=color, fontsize=10)
+        ax.set_title(f"{'Half marathon' if distance == '21' else distance + ' km'}   ·   {len(dates)} editions   ·   {dates[0].year}–{dates[-1].year}",
                      loc="left", fontsize=13, weight="bold")
-        ax.yaxis.set_major_locator(MultipleLocator(120))
+        ax.yaxis.set_major_locator(MultipleLocator(300 if distance == "21" else 120))
         ax.yaxis.set_major_formatter(FuncFormatter(clock))
         ax.set_ylabel("Time (min:sec)")
         ax.grid(axis="y", alpha=.22)

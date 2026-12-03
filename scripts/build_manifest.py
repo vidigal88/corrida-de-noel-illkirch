@@ -25,7 +25,7 @@ def write_manifest(root, inventory, archive_url):
     for event in inventory:
         date, url = event["date"], event["url"]
         combined = event["km"] == "combined"
-        for km in ["5", "10"] if combined else [event["km"]]:
+        for km in ["5", "10", "21"] if combined else [event["km"]]:
             (path,) = (root / date).glob(km + "km.*")
             note = ""
             source_url = url
@@ -40,7 +40,8 @@ def write_manifest(root, inventory, archive_url):
                 ranked = sum(row["rank"].strip().isdigit() for row in rows)
                 if combined:
                     source = "combined XLS"
-                    note = f"{km} Km sheet; unranked statuses retained."
+                    sheet_name = "Semi-marathon" if km == "21" else f"{km} Km"
+                    note = f"{sheet_name} sheet; unranked statuses retained."
                 else:
                     source = "web ranking"
                     source_url = url.replace(
@@ -83,7 +84,7 @@ def write_manifest(root, inventory, archive_url):
         2020: "No edition listed for 2020.",
     }
     for year in range(2001, 2026):
-        for km in ("5", "10"):
+        for km in ("5", "10", "21"):
             if (str(year), km) not in found:
                 records.append(
                     [
@@ -96,7 +97,7 @@ def write_manifest(root, inventory, archive_url):
                         "",
                         "",
                         archive_url,
-                        notes.get(year, f"No {km} km ranking listed for this year."),
+                        notes.get(year, f"No {km} km ranking listed for this year.") if km != "21" else "No half-marathon ranking listed for this year.",
                     ]
                 )
     with (root / "manifest.csv").open("w", encoding="utf-8", newline="") as stream:

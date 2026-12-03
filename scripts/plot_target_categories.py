@@ -3,17 +3,21 @@
 import csv
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
 def figure(km):
-    minutes = km * 5
-    with Path(f"data/processed/{minutes}min_{km}km.csv").open(newline="", encoding="utf-8") as stream:
+    target_label = "6329.25sec" if km == 21 else f"{km * 5}min"
+    title = "Semi-marathon en 1 h 45 min 29,25 s" if km == 21 else f"{km} km en {km * 5} minutes"
+    with Path(f"data/processed/{target_label}_{km}km.csv").open(newline="", encoding="utf-8") as stream:
         groups = {(r["group"], r["sex"], r["age_category"]): r for r in csv.DictReader(stream)
                   if r["race_date"] == "2024-12-08"}
 
     def rate(row):
-        count = int(row[f"faster_than_{minutes}min"]) + int(row[f"exactly_{minutes}min"])
+        count = int(row[f"faster_than_{target_label}"]) + int(row[f"exactly_{target_label}"])
         total = int(row["finishers_with_valid_time"])
         return f"{100 * count / total:.1f} %".replace(".", ","), f"{count} / {total}"
 
@@ -25,7 +29,7 @@ def figure(km):
     fig.subplots_adjust(left=.07, right=.95, top=.75, bottom=.11)
     fig.text(.07, .95, "CORRIDA DE NOËL   /   ILLKIRCH-GRAFFENSTADEN   /   8 DÉCEMBRE 2024",
              fontsize=10, color="#006e69", weight="bold")
-    fig.text(.07, .89, f"{km} km en {minutes} minutes ou moins", fontsize=24, weight="bold")
+    fig.text(.07, .89, f"{title} ou moins", fontsize=18 if km == 21 else 24, weight="bold")
     fig.text(.07, .83, f"{percent} des adultes retenus   ·   {counts} arrivants", fontsize=16)
     ax.set(xlim=(0, 1), ylim=(-.6, len(categories) + .7))
     ax.axis("off")
@@ -45,10 +49,10 @@ def figure(km):
                 ax.text(x, y, "—", fontsize=11, color="#465958")
     fig.text(.07, .064, "Chaque fraction indique le nombre au seuil ou en dessous, sur les temps valides du groupe.", fontsize=9)
     fig.text(.07, .038, "Source : Le-Sportif. Catégories adultes confirmées. Un tiret indique un groupe vide.", fontsize=9)
-    fig.savefig(f"illkirch-{km}km-2024-{minutes}min-categories.png", dpi=160)
+    fig.savefig(f"illkirch-{km}km-2024-{target_label}-categories.png", dpi=160)
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    for distance in (5, 10):
+    for distance in (5, 10, 21):
         figure(distance)
