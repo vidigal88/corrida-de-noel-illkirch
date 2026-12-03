@@ -41,6 +41,7 @@ After downloading the source files, run these commands from the project root usi
 .venv/bin/python scripts/analyze_podiums.py
 .venv/bin/python scripts/plot_podiums.py
 .venv/bin/python scripts/plot_winning_times.py
+.venv/bin/python scripts/plot_finish_distributions.py
 .venv/bin/python scripts/check_cohort.py --archive data/illkirch-rebuild/fresh
 .venv/bin/python scripts/plot_target_categories.py
 ```

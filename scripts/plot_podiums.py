@@ -15,11 +15,11 @@ OUTPUT = Path("podium-times-comparison.png")
 
 def clock(seconds):
     seconds = Decimal(seconds)
-    minutes = int(seconds // 60)
-    remainder = seconds - minutes * 60
-    if remainder == int(remainder):
-        return f"{minutes}:{int(remainder):02}"
-    return f"{minutes}:{remainder:05.2f}"
+    hours = int(seconds // 3600)
+    minutes = int((seconds - hours * 3600) // 60)
+    remainder = seconds - hours * 3600 - minutes * 60
+    second_text = f"{int(remainder):02}" if remainder == int(remainder) else f"{remainder:05.2f}"
+    return f"{hours}:{minutes:02}:{second_text}" if hours else f"{minutes}:{second_text}"
 
 
 def main():

@@ -6,13 +6,38 @@ Among finishers in identifiable adult categories, five minutes per kilometre pla
 
 | Priority | Issue | How to read the results |
 | --- | --- | --- |
-| 1 | Age eligibility and the clock | Both distances use confirmed adult categories. The 2025 comparisons use the performance time. Switching to gun time adds almost 21 minutes to the 10 km median. |
-| 2 | Fair comparisons over time | Compare the two distances on their 15 shared race dates. For the 10 km alone, also check the 2001–2005 baseline. The men’s podium conclusion changes with the window. |
+| 1 | Age eligibility and the clock | All three distances use confirmed adult categories. The 2025 comparisons use the performance time. Switching to gun time adds almost 21 minutes to the 10 km median. |
+| 2 | Fair comparisons over time | Compare 5 km and 10 km on their 15 shared dates and include the half marathon on the eight dates shared by all three. For the 10 km alone, also check the 2001–2005 baseline. The men’s podium conclusion changes with the window. |
 | 3 | Precision and source disagreements | Whole-second crossovers describe two particular fields. Differences between winning times from different years can be smaller than the precision of the published clocks. The final section identifies the conflicting source dates and counts. |
 
 ## Race coverage
 
 We use the same conservative age rule for all 47 rankings. A ranked finisher qualifies if their published category establishes that they were at least 18 on race day: espoirs, seniors, veterans or masters. The archive lacks consistent dates of birth. French categories follow sporting seasons and birth years. On 7 December 2025 the junior category included people born in 2007 and 2008, so it contained both adults and minors. We exclude the entire junior category, younger categories and missing categories. This understates the number of adults, particularly at the youngest adult ages. The youngest retained group is the espoir category. An exact analysis of *everyone* aged 18 or older would require additional age information for juniors and unknowns. [Season category table](https://ainest.athle.fr/asp.net/espaces.html/html.aspx?id=23625) · [Selection code](scripts/adult_cohort.py)
+
+### What do the age categories mean?
+
+The categories are assigned by **birth year and athletics season**. The ages below are approximate ages reached during the 2025 calendar year. Someone whose birthday followed race day was one year younger on 7 December. The table gives the definitions for the **2025 race**, using the 2025–26 season.
+
+| Category | Code | Birth years for the 2025 race | Approximate age in 2025 | Included |
+| --- | --- | --- | --- | --- |
+| Minimes | MI | 2011–2012 | 13–14 | No |
+| Cadets | CA | 2009–2010 | 15–16 | No |
+| Juniors | JU | 2007–2008 | 17–18 | No. Some 2007-born juniors were already 18 |
+| Espoirs | ES | 2004–2006 | 19–21 | Yes |
+| Seniors | SE | 1992–2003 | 22–33 | Yes |
+| Masters 0 | M0 | 1987–1991 | 34–38 | Yes |
+| Masters 1 | M1 | 1982–1986 | 39–43 | Yes |
+| Masters 2 | M2 | 1977–1981 | 44–48 | Yes |
+| Masters 3 | M3 | 1972–1976 | 49–53 | Yes |
+| Masters 4 | M4 | 1967–1971 | 54–58 | Yes |
+| Masters 5 | M5 | 1962–1966 | 59–63 | Yes |
+| Masters 6 | M6 | 1957–1961 | 64–68 | Yes |
+| Masters 7 | M7 | 1952–1956 | 69–73 | Yes |
+| Masters 8 | M8 | 1947–1951 | 74–78 | Yes |
+| Masters 9 | M9 | 1942–1946 | 79–83 | Yes |
+| Masters 10 | M10 | 1941 or earlier | 84 and older | Yes |
+
+Older results use labels such as V1 or VET 1. Their age bands and historical rules need to be interpreted in the year in which they were published. The 2025 table cannot be applied retrospectively. [2025–26 birth-year categories](https://www.lecacb.fr/wp-content/uploads/2025/07/Informations-inscriptions-2025-2026.pdf) · [Earlier category example](https://occba.athle.fr/asp.net/espaces.html/html.aspx?id=22264)
 
 | Distance | Coverage | All ranked finishes | Retained adults | Excluded |
 | --- | --- | ---: | ---: | ---: |
@@ -20,7 +45,7 @@ We use the same conservative age rule for all 47 rankings. A ranked finisher qua
 | 10 km | 24 dates, 2001–2025 | 33,655 | 32,946 | 709 |
 | Half marathon | 8 dates, 2017–2025 | 6,230 | 6,188 | 42 |
 
-Across both distances the exclusions comprise 650 juniors, 917 cadets or minimes and 13 unknown categories. Counts represent finishes. A returning runner contributes once per race. All 44,836 retained finishes have recorded sex. Five retained 10 km finishes have a zero time. They contribute to demographic counts, leaving 44,831 valid times for pace analyses. Twelve additional 2025 results, including ten withdrawals and two disqualifications, have no rank. All analytical tables linked below use the retained adults. The download manifest describes the complete source archive. [Race inventory](data/illkirch/manifest.csv)
+Across all three distances the exclusions comprise 650 juniors, 917 cadets or minimes and 13 unknown categories. Counts represent finishes. A returning runner contributes once per race. All 44,836 retained finishes have recorded sex. Five retained 10 km finishes have a zero time. They contribute to demographic counts, leaving 44,831 valid times for pace analyses. Twelve additional 2025 results, including ten withdrawals and two disqualifications, have no rank. All analytical tables linked below use the retained adults. The download manifest describes the complete source archive. [Race inventory](data/illkirch/manifest.csv)
 
 ## Who finishes each distance?
 
@@ -35,11 +60,21 @@ Between the 2009 and 2025 editions, the retained 5 km field grew from 184 to 794
 
 Over the **same 15 dates**, the median slope across pairs of editions was +7.21 percentage points per decade for women in the 5 km and +14.60 in the 10 km. From 2021 to 2025 the senior share rose from 31.2% to 42.7% in the 5 km and from 27.6% to 44.9% in the 10 km. Masters shares fell from 63.4% to 50.1% and from 70.2% to 49.6%, respectively. Historical veteran and modern masters labels can span different ages. [Edition denominators](data/processed/demography_by_edition.csv) · [Category counts](data/processed/race_categories.csv)
 
-![Adult-category representation at each edition](data/processed/demography_by_edition.png)
+The chart shows the **percentage of retained adult finishers recorded as women** at each race. For example, 34.39% of retained half-marathon finishers in 2025 were women. All retained adults in this dataset have recorded sex. Each line starts with the first available ranking for that distance.
+
+![Women as a share of adult finishers at each edition](data/processed/demography_by_edition.png)
 
 The descriptive evidence is 15 positive paired gaps in 15 editions for each measure. A two-sided exact sign test gives p = 0.000061 per measure (0.000366 adjusted for six tests across the three distance pairs and two measures) if the signs across dates are independent and equally likely under the null. Shared event rules and returning runners limit this interpretation. Age and sex are compared separately.
 
 **Could omitting adult juniors change the result?** The 2024 and 2025 entry rules allowed younger entrants in the 5 km. To test the effect of uncertain ages, we gave the 5 km its lowest possible women's share by counting every age-uncertain man as an adult and excluding every age-uncertain woman. We reversed those assignments in the 10 km and assigned any unknown sex in the direction that further narrowed the gap. Even under those extremes the 5 km had a higher women's share on all 15 dates, by at least **9.97 percentage points**. This bound applies to the sex comparison. The espoir figures describe one specific category and cannot establish the share of all young adults. [Age sensitivity calculation](scripts/check_cohort.py) · [2024 organizer rules, article 3](https://assets.zyrosite.com/AoPezaQ1q1SZBEkR/ra-glement_corrida_2024.pdf-A85wykDP7esw9Jzv.pdf) · [2025 entry limits](https://forms.registration4all.com/EventRegistration/Register_Sport_Event.aspx?EventID=215799&RORG=LSCAL)
+
+## What did the 2025 finishing-time distributions look like?
+
+Each bar shows the **percentage of valid retained adult finishers** in a time interval. The 5 km and 10 km bars cover five-minute intervals. Half-marathon bars cover ten-minute intervals. The panels have different horizontal scales and should be read within each race.
+
+![Distributions of finishing times for all three races in 2025](finish-time-distributions-2025.png)
+
+The dashed line marks five minutes per kilometre. The red line shows the median. It lies to the right of that benchmark in every race, meaning that more than half of retained finishers took longer than the benchmark. The 5 km median was **29:16.5**. The 10 km median was **54:34** and the half-marathon median was **1:55:17**. The chart uses the workbook’s performance time and includes every valid retained time. [Plot code](scripts/plot_finish_distributions.py) · [Race summaries](data/processed/race_comparison.csv)
 
 ## Are finishing times right-skewed?
 
@@ -49,21 +84,25 @@ Right skew in finish times means the distribution stretches farther toward slowe
 | --- | ---: | ---: |
 | 5 km, 2009–2025 | 12 of 15 | 0 of 15 |
 | 10 km, 2001–2025 | 24 of 24 | 20 of 24 |
+| Half marathon, 2017–2025 | 7 of 8 | 5 of 8 |
 
 Moment skewness uses every valid time and gives considerable weight to exceptionally slow finishes. Quartile skewness compares the time from the median to the 75th percentile with the time from the 25th percentile to the median. **The 10 km shows consistent evidence of a slower tail. The 5 km finding depends on which part of the field we examine.** In 12 editions the full-field measure was positive, yet in every edition the middle half stretched farther toward faster times. Neither measure tells us whether a fixed pace placed better in an earlier year. That question requires comparing the same time against both fields. [Edition-level skewness](data/processed/distribution_shape.csv) · [Calculation](scripts/compare_distributions.py)
 
 ## Where does five minutes per kilometre place a runner?
 
-A 25-minute 5 km and a 50-minute 10 km are equivalent paces. The top percentile is the percentage of valid adult times faster than the target, counting each exact tie as half. Lower means closer to the front. Hypothetical positions follow the faster times and are calculated within the selected field. Source overall ranks include all ages.
+Five minutes per kilometre gives a **25:00 5 km**, **50:00 10 km**, and **1:45:29.25 half marathon**, using 21.0975 km. The top percentile is the percentage of valid adult times faster than the target, counting each exact tie as half. A lower percentage means a position closer to the front of that race.
 
-| Edition | 5 km top percentile | Adult median | 10 km top percentile | Adult median |
-| --- | ---: | ---: | ---: | ---: |
-| 2001 | — | — | 72.16% | 45:44 |
-| 2009 | 45.65% | 25:55 | 56.80% | 48:48 |
-| 2024 | 30.02% | 29:37 | 38.28% | 53:16 |
-| 2025 | 28.72% | 29:16.5 | 34.10% | 54:34 |
+| Race date | 5 km top percentile | Median | 10 km top percentile | Median | Half marathon top percentile | Median |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2001 | — | — | 72.16% | 45:44 | — | — |
+| 2009 | 45.65% | 25:55 | 56.80% | 48:48 | — | — |
+| 2017 | 30.25% | 29:12 | 44.72% | 50:57.5 | 44.27% | 1:47:57 |
+| 2024 | 30.02% | 29:37 | 38.28% | 53:16 | 33.89% | 1:53:08 |
+| 2025 | 28.72% | 29:16.5 | 34.10% | 54:34 | 30.58% | 1:55:17 |
 
-In 2024, the targets placed **134th** against 443 retained 5 km finishers and **483rd** against 1,259 retained 10 km finishers. In the senior category they placed 28th among women and 40th among men for 5 km, and 44th and 158th for 10 km. From 2009 to 2025 the strict-under-target share also declined within each recorded sex at both distances. The 2024 category figures display the count reaching or beating the target and the number of valid times in each group. [5 km figure](illkirch-5km-2024-25min-categories.png) · [10 km figure](illkirch-10km-2024-50min-categories.png) · [5 km group rankings](data/processed/25min_5km.csv) · [10 km group rankings](data/processed/50min_10km.csv) · [Race summaries](data/processed/race_comparison.csv)
+The dashes indicate that the distance is outside the available ranking coverage for that year. From **2017 to 2025**, the same pace moved closer to the front in all three races. For example, in the half marathon the benchmark went from the top **44.27%** to **30.58%**, while the median became slower.
+
+For the 2024 editions, the targets would have placed **134th of 443** adults in the 5 km, **483rd of 1,259** in the 10 km, and **366th of 1,077** in the half marathon. These are hypothetical time-based positions within the retained adult fields. Published overall ranks include other age groups. In the senior category, the positions for women and men were respectively **28th and 40th** in the 5 km, **44th and 158th** in the 10 km, and **28th and 143rd** in the half marathon. [5 km categories](illkirch-5km-2024-25min-categories.png) · [10 km categories](illkirch-10km-2024-50min-categories.png) · [Half-marathon categories](illkirch-21km-2024-6329.25sec-categories.png) · [Race summaries](data/processed/race_comparison.csv)
 
 ### Why were there two 10 km starts in 2025?
 
@@ -155,7 +194,7 @@ The 2025 schedule lists half-marathon starts at **09:10 and 09:30**. The workboo
 
 **Who finishes?** Across all 15 shared 5 km and 10 km race dates, women and espoirs made up larger shares of the 5 km field. Across the eight dates shared with the half marathon, the women’s share was highest in the 5 km and lowest in the half marathon. The women’s share increased more quickly in the 10 km over those same dates. These are differences in the composition of recorded finishes. Repeat participants, age eligibility and the absence of consistent registration and withdrawal data limit what we can infer about individual preferences.
 
-**Has the race become more competitive?** From 2009 to 2025, five minutes per kilometre moved closer to the front at both distances, while the median finisher took longer. Over the same two editions the fastest-5% cutoff got five seconds faster in the 5 km and 38 seconds slower in the 10 km. Podium results tell a different part of the story. Recent podiums were faster for women at both distances and for 5 km men across the shared five-edition windows. For 10 km men, even the direction of change in the winning time depends on the earlier window. In the half marathon, the benchmark also placed closer to the front in 2025 than in 2017, while the fastest-5% cutoff was slower. A single claim that runners today are faster would miss those differences.
+**Has the race become more competitive?** From 2009 to 2025, five minutes per kilometre moved closer to the front in the 5 km and 10 km, while the median finisher took longer. Over the same two editions the fastest-5% cutoff got five seconds faster in the 5 km and 38 seconds slower in the 10 km. Podium results tell a different part of the story. Recent podiums were faster for women in the 5 km and 10 km and for 5 km men across the shared five-edition windows. For 10 km men, even the direction of change in the winning time depends on the earlier window. In the half marathon, the benchmark also placed closer to the front in 2025 than in 2017, while the fastest-5% cutoff was slower. A single claim that runners today are faster would miss those differences.
 
 **What explains the changes?** Larger fields and slower medians are consistent with running reaching a broader public. The archive records finish times and categories. It lacks measures of recreational status, training, footwear, nutrition and weather. The 2025 course redesign, expanded entry capacity and wave timing further limit causal interpretation.
 

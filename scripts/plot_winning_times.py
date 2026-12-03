@@ -16,8 +16,11 @@ OUTPUT = ROOT / "winning-times-by-edition.png"
 
 
 def clock(seconds, _=None):
-    minutes, remainder = divmod(round(seconds), 60)
-    return f"{minutes}:{remainder:02d}"
+    hours, remainder = divmod(round(seconds), 3600)
+    minutes, seconds = divmod(remainder, 60)
+    if hours:
+        return f"{hours}:{minutes:02d}:{seconds:02d}"
+    return f"{minutes}:{seconds:02d}"
 
 
 def main():
@@ -28,7 +31,7 @@ def main():
                 key = (row["distance_km"], row["sex"])
                 winners[key].append((date.fromisoformat(row["race_date"]), float(row["time_seconds"])))
 
-    fig, axes = plt.subplots(3, 1, figsize=(10, 10), sharex=True)
+    fig, axes = plt.subplots(3, 1, figsize=(10, 10))
     fig.subplots_adjust(left=.10, right=.89, top=.82, bottom=.16, hspace=.45)
     fig.text(.10, .95, "Winning times at the Corrida de Noël", fontsize=23, weight="bold")
     fig.text(.10, .90, "Illkirch-Graffenstaden  ·  First ranked adult in each sex group. Lower times are faster.", fontsize=12)
@@ -49,15 +52,17 @@ def main():
                      loc="left", fontsize=13, weight="bold")
         ax.yaxis.set_major_locator(MultipleLocator(300 if distance == "21" else 120))
         ax.yaxis.set_major_formatter(FuncFormatter(clock))
-        ax.set_ylabel("Time (min:sec)")
+        ax.set_ylabel("Time (h:mm:ss)" if distance == "21" else "Time (min:sec)")
+        start = 2017 if distance == "21" else 2009 if distance == "5" else 2001
+        ax.set_xlim(date(start, 6, 1), date(2026, 2, 1))
+        step = 1 if distance == "21" else 2 if distance == "5" else 3
+        years = range(start, 2026, step)
+        ax.set_xticks([date(y, 12, 1) for y in years], labels=list(years))
         ax.grid(axis="y", alpha=.22)
         ax.spines[["top", "right"]].set_visible(False)
         ax.margins(y=.16)
-    years = range(2001, 2026, 3)
-    axes[-1].set_xticks([date(y, 12, 1) for y in years], labels=list(years))
-    axes[-1].set_xlim(date(2001, 6, 1), date(2026, 2, 1))
     fig.text(.10, .072, "The postponed 2015 edition ran in February 2016. The next edition ran in December 2016.", fontsize=10)
-    fig.text(.10, .042, "Source: Le-Sportif published rankings. Each distance has its own time scale.", fontsize=10)
+    fig.text(.10, .042, "Source: Le-Sportif published rankings. Each panel has its own time and year scales.", fontsize=10)
     fig.savefig(OUTPUT, dpi=180, facecolor="white")
     plt.close(fig)
 

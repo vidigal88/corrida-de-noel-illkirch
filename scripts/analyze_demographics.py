@@ -75,18 +75,17 @@ def main():
                              round(shares[key]["women"], 4), c["espoirs"], c["known_category"],
                              round(shares[key]["espoirs"], 4)])
 
-    fig, axes = plt.subplots(2, 1, figsize=(9, 6), sharex=True, layout="constrained")
-    for ax, (metric, title) in zip(axes, (("women", "Women among finishers with recorded sex"),
-                                         ("espoirs", "Espoirs among retained adults"))):
-        for km, color in ((5, "#00796e"), (10, "#ad532d"), (21, "#6554a4")):
-            series = sorted((date.fromisoformat(d), s[metric]) for (d, dist), s in shares.items() if dist == km)
-            ax.plot(*zip(*series), marker="o", markersize=4, color=color, label=f"{km} km")
-        ax.set(title=title, ylabel="Share (%)", ylim=(0, None))
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(axis="y", alpha=0.25)
-    axes[0].legend(frameon=False)
-    axes[1].set_xlabel("Race date · Each dot represents one published ranking")
-    fig.suptitle("Adult-category finishers at Illkirch", fontsize=17)
+    fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
+    colors = ((5, "#00796e", "5 km"), (10, "#ad532d", "10 km"),
+              (21, "#6554a4", "Half marathon"))
+    for km, color, label in colors:
+        series = sorted((date.fromisoformat(d), s["women"]) for (d, dist), s in shares.items() if dist == km)
+        ax.plot(*zip(*series), marker="o", markersize=4, color=color, label=label)
+    ax.set(title="Women as a share of adult finishers", ylabel="Women (% of adult finishers)",
+           xlabel="Edition date", ylim=(0, 65))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(frameon=False, loc="upper left")
     fig.savefig(DATA / "demography_by_edition.png", dpi=180)
     plt.close(fig)
 
