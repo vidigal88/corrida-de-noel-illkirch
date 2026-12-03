@@ -2,10 +2,13 @@
 
 import csv
 import math
+import statistics
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
+
+from adult_cohort import confirmed_adult
 
 INPUT = Path("data/processed/results.csv")
 OUTPUT = Path("data/processed")
@@ -27,7 +30,7 @@ def main():
     races = defaultdict(list)
     with INPUT.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if row["rank"].isdigit() and row["time_seconds"]:
+            if confirmed_adult(row) and row["rank"].isdigit() and row["time_seconds"]:
                 races[(row["distance_km"], row["race_date"])].append(Decimal(row["time_seconds"]))
     for times in races.values():
         times.sort()
@@ -40,6 +43,20 @@ def main():
             for p in (1, 5, 10, 25, 50, 75, 90):
                 # Nearest-rank percentile gives an actual published time.
                 writer.writerow([distance, date, len(times), p, times[math.ceil(len(times) * p / 100) - 1]])
+
+    with (OUTPUT / "distribution_shape.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["distance_km", "race_date", "valid_times", "moment_skewness", "quartile_skewness"])
+        for (distance, date), times in sorted(races.items()):
+            # These are descriptive population moments of the observed field.
+            mean = statistics.mean(times)
+            sd = statistics.pstdev(times)
+            moment = statistics.mean(((t - mean) / sd) ** 3 for t in times) if sd else None
+            q1, q2, q3 = (times[math.ceil(len(times) * p / 100) - 1] for p in (25, 50, 75))
+            quartile = (q3 - 2 * q2 + q1) / (q3 - q1) if q3 > q1 else None
+            writer.writerow([distance, date, len(times),
+                             f"{moment:.6f}" if moment is not None else "",
+                             f"{quartile:.6f}" if quartile is not None else ""])
 
     with (OUTPUT / "distribution_comparisons.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")

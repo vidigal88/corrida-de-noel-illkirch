@@ -6,6 +6,8 @@ from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from adult_cohort import confirmed_adult
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -22,7 +24,7 @@ def main():
     groups = defaultdict(list)
     with args.input.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if row["distance_km"] != str(args.distance) or not row["rank"].isdigit():
+            if not confirmed_adult(row) or row["distance_km"] != str(args.distance) or not row["rank"].isdigit():
                 continue
             date = row["race_date"]
             groups[(date, "overall", "", "")].append(row)
@@ -33,7 +35,7 @@ def main():
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["race_date", "group", "sex", "age_category", "ranked_finishers",
                          "finishers_with_valid_time", f"faster_than_{minutes}min", f"exactly_{minutes}min",
                          "estimated_position_first", "estimated_position_last",

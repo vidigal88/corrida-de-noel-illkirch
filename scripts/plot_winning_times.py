@@ -31,7 +31,7 @@ def main():
     fig, axes = plt.subplots(2, 1, figsize=(10, 7.6), sharex=True)
     fig.subplots_adjust(left=.10, right=.89, top=.82, bottom=.16, hspace=.45)
     fig.text(.10, .95, "Winning times at the Corrida de Noël", fontsize=23, weight="bold")
-    fig.text(.10, .90, "Illkirch-Graffenstaden  ·  Each dot is a race winner. Lower times are faster.", fontsize=12)
+    fig.text(.10, .90, "Illkirch-Graffenstaden  ·  First ranked adult in each sex group. Lower times are faster.", fontsize=12)
     for ax, distance in zip(axes, ("5", "10")):
         for sex, label, color, marker in (("F", "Women", "#006e68", "o"), ("M", "Men", "#a4461b", "s")):
             points = sorted(winners[distance, sex])

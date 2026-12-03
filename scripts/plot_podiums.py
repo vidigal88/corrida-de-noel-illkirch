@@ -35,7 +35,7 @@ def main():
     ax.axis("off")
     fig.text(0.06, 0.96, "CORRIDA DE NOËL · ILLKIRCH", fontsize=12, weight="bold", color="#006e69")
     fig.text(0.06, 0.912, "Are the podiums getting faster?", fontsize=25, weight="bold", color="#142d34")
-    fig.text(0.06, 0.878, "Median finishing time at each place, by distance and recorded sex",
+    fig.text(0.06, 0.878, "Median adult-category time at each place, by distance and recorded sex",
              fontsize=13, color="#324c54")
     fig.text(0.06, 0.842, "Earlier  2009, 2011, 2012, 2013, 2014     |     Recent  2021, 2022, 2023, 2024, 2025",
              fontsize=11, color="#324c54")
@@ -65,7 +65,7 @@ def main():
                     ha="left" if change >= 0 else "right", va="center", fontsize=10, color=color, weight="bold")
     fig.text(0.06, 0.076, "Negative change means a faster recent median. Each median uses five race editions.",
              fontsize=10.5, color="#324c54")
-    fig.text(0.06, 0.048, "Source: Le-Sportif results · Ranked finishers · Published times · See podium_analysis.md for methods",
+    fig.text(0.06, 0.048, "Source: Le-Sportif results · Ranked finishers · Published times · See STUDY.md for methods",
              fontsize=10, color="#587078")
     fig.savefig(OUTPUT, dpi=180, facecolor=fig.get_facecolor())
     plt.close(fig)
