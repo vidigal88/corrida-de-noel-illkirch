@@ -28,9 +28,9 @@ def read(name):
 def womens_chart(shares):
     fig, ax = plt.subplots(figsize=(10.5, 5))
     fig.subplots_adjust(left=.085, right=.78, top=.88, bottom=.16)
-    ax.set_title("Women as a share of finishers, 2001–2025", loc="left", weight="bold", fontsize=17)
-    ax.axhline(50, color="#ba3631", linestyle="--", linewidth=1.3)
-    ax.text(.015, 51, "50% · equal numbers of women and men", color="#a12f2c",
+    ax.set_title("Women among ranked finishers of all ages, 2001–2025", loc="left", weight="bold", fontsize=17)
+    ax.axhline(50, color="#c62228", linestyle=(0, (6, 3)), linewidth=2.2, zorder=1.8)
+    ax.text(.015, 52, "50% · equal numbers of women and men", color="#a51b21", weight="bold",
             transform=ax.get_yaxis_transform(), fontsize=9)
     for km, color in zip(RACE_NAMES, ("#00796e", "#985024", "#6554a4")):
         points = sorted((date.fromisoformat(d), s["women"]) for (d, dist), s in shares.items() if dist == km)

@@ -2,7 +2,7 @@
 
 Women made up a larger proportion of 5 km finishers than of 10 km finishers on every one of their 15 shared race dates in Illkirch. On the eight dates with all three distances, the half marathon had the lowest proportion. By 2025 women made up **57% of 5 km finishers, 46% of 10 km finishers and 34% of half-marathon finishers**.
 
-A runner maintaining **5:00 per kilometre** in 2025 would have finished in roughly the first third of each race. The front of the field tells a different story. The fastest women’s third-place finish in the 10 km came in **2024**. For men it came in **2001**.
+In 2025, a pace of **5:00 per kilometre** would have placed a runner in the **top 31% of the 5 km, 35% of the 10 km and 31% of the half marathon**.
 
 ## Which races and finishers are included?
 
@@ -34,9 +34,9 @@ We compare distances on the **same race date**. For change within a distance, we
 
 <!-- end table -->
 
-![Women’s share at every edition, with a red 50% line and the three 2025 results labelled](data/processed/demography_by_edition.png)
+![Women among ranked finishers of all ages, 2001–2025. The dashed red line marks 50%.](data/processed/demography_by_edition.png)
 
-The dashed red line marks **equal numbers of women and men**. In the 5 km, women first crossed that line in **2013** (196 of 391). Their share later fell below it. In **2023 it was 46.5%**, rising to **55.9% in 2024** and **56.6% in 2025**. The 10 km came closest to parity in 2025, when 813 women and 939 men finished. Across the archive, nine ranked finishers have no recorded sex. They count toward field size, and the percentages above use finishers whose sex was recorded. [Edition counts and percentages](data/processed/demography_by_edition.csv)
+Above the **dashed red 50% line**, more women than men finished the race. In the 5 km, women first crossed that line in **2013** (196 of 391). Their share later fell below it. In **2023 it was 46.5%**, rising to **55.9% in 2024** and **56.6% in 2025**. The 10 km came closest to parity in 2025, when 813 women and 939 men finished. Across the archive, nine ranked finishers have no recorded sex. They count toward field size, and the percentages above use finishers whose sex was recorded. [Edition counts and percentages](data/processed/demography_by_edition.csv)
 
 ## How did the age mix differ?
 
