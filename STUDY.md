@@ -56,6 +56,24 @@ The table compares **2021 → 2025**, when all three races used modern masters c
 
 The senior share grew and the masters share fell in all three distances between those editions. The biggest change among the younger categories came in the 5 km. Juniors and younger finishers went from **87 of 404** in 2021 to **82 of 876** in 2025. Their share more than halved while their number changed little. The full edition tables retain the historical labels, including the older veteran categories whose boundaries changed. [Counts by date, category and sex](data/processed/race_categories.csv) · [Edition denominators](data/processed/demography_by_edition.csv)
 
+## How do finishing times vary by age category?
+
+The 2025 results below show the distribution for **each recorded age category**, separately for women and men at all three distances. The label gives the number of finishers with a valid time and the median time. Each box covers the middle 50% of times and the red line marks the median. Whiskers extend to observations within 1.5 times the box width. Dots beyond the whiskers are individual recorded times.
+
+![Finishing-time distributions by age category and sex in the three 2025 races](age-time-distributions-2025.png)
+
+In the women’s 5 km panel, the middle half of the 209 seniors finished between **27:16 and 34:47**. The middle half of the 59 Masters 0 finishers fit entirely inside that interval, from **28:23 to 34:08.5**. The red median lines are just 36 seconds apart. This overlap shows how much finishing times can vary even among runners in the same age category.
+
+Across the three distances, among 2025 senior women the median was **30:46** in the 5 km, **58:29** in the 10 km and **2:04:39** in the half marathon. For senior men the corresponding medians were **23:43**, **49:28** and **1:49:02**. These compare different people and races. Several categories contain fewer than ten finishers, so a single performance can noticeably change their median.
+
+### How did category medians change?
+
+The comparison covers **2021–2025**, five shared editions in which the source uses modern M0–M10 labels for masters. Earlier editions use broader veteran groups with different boundaries, and a senior category that included older runners before M0 appeared. We therefore do not join the older and newer labels in one series. A category represents a new set of finishers each year, and category assignment uses birth year rather than exact race-day age. The modern categories are comparable as approximate age bands across these editions, with the published categories and season rules as the reference. [Historical masters definitions](https://www.athle.fr/Reglement/Reglementation_Hors-Stade_2019.pdf) · [2025–26 category definitions](https://www.lecacb.fr/wp-content/uploads/2025/07/Informations-inscriptions-2025-2026.pdf)
+
+For senior women, the 10 km median rose from **54:57 in 2021** to **58:29 in 2025**, and the half-marathon median rose from **1:55:16.5** to **2:04:39**. For senior men, those medians rose from **46:24 to 49:28** and from **1:41:16 to 1:49:02**. In the 5 km, the senior women’s median fell from **31:54.5 to 30:46**, while the senior men’s median rose from **23:08 to 23:43**. The results describe finishers in each edition and do not establish how the same runners changed with age.
+
+The analysis includes ranked finishers of all ages with recorded sex, category and a valid time. Four ranked 10 km entries in 2021–2022 have missing categories and cannot be assigned to a category. All 4,190 ranked 2025 finishers are included in the distribution chart. Entry age rules differ by distance, and race conditions, route changes and time cutoffs can also affect the observed fields. [Category definitions](#what-do-the-age-categories-mean) · [Edition-level medians and counts](data/processed/age_time_by_edition.csv) · [Analysis code](scripts/analyze_age_times.py)
+
 ## What was a typical finishing time and pace in 2025?
 
 <!-- table: typical -->
@@ -135,6 +153,8 @@ Comparing each distance’s first recorded edition with 2025, **all three places
 ## Conclusions
 
 **Who finishes?** Women’s share increased from the first available edition to 2025 in all three distances. The 5 km consistently had the highest share on shared dates and a women’s majority in **2024 and 2025**. The 10 km rose from **16.7% in 2001 to 46.4% in 2025**. The half marathon rose from **21.3% in 2017 to 34.3% in 2025**. The 5 km also reached a younger field, helped by entry rules that allowed younger runners.
+
+**Age and finishing times.** The 2025 distributions overlap across age categories. Between 2021 and 2025 senior medians rose in the 10 km and half marathon for both women and men. In the 5 km they fell for senior women and rose for senior men. Small category counts and changes in who finished limit broader interpretation.
 
 **How has performance changed?** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. The fastest 5% became quicker over those endpoints only in the 5 km. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
 

@@ -38,6 +38,7 @@ After downloading the source files, run these commands from the project root usi
 .venv/bin/python scripts/compare_races.py
 .venv/bin/python scripts/compare_distributions.py
 .venv/bin/python scripts/analyze_demographics.py
+.venv/bin/python scripts/analyze_age_times.py
 .venv/bin/python scripts/analyze_podiums.py
 .venv/bin/python scripts/plot_podiums.py
 .venv/bin/python scripts/plot_winning_times.py
@@ -72,6 +73,7 @@ Each overall summary includes every ranked finisher, including all ages and miss
 | `analyze_demographics.py` | Checks sex and age counts against the prepared results, saves the [edition counts](../processed/demography_by_edition.csv) and [women’s-share chart](../processed/demography_by_edition.png), and prints the mean and median paired gaps and two-sided sign tests. Women’s shares use known sex. Age shares use known category. The `modern_masters` column counts M0–M10. Earlier veteran codes remain in the detailed categories. |
 | `analyze_target_time.py` | Overall, sex and sex-by-category tables for the [5 km](../processed/25min_5km.csv), [10 km](../processed/50min_10km.csv) and [half marathon](../processed/6329.25sec_21km.csv). The default targets are 25:00, 50:00 and 1:45:29.25. Use `--minutes` or `--seconds` to choose another target and `--output` to choose the path. Only the subgroup that needs a missing field omits that row. |
 | `compare_distributions.py` | Writes [observed quantiles](../processed/distribution_quantiles.csv), [distribution shape](../processed/distribution_shape.csv) and [second-by-second comparisons](../processed/distribution_comparisons.csv). The fastest-5% cutoff uses sorted position `ceil(0.05 × valid times)`. The shape table contains the standardized third central moment and quartile skewness, `(Q3 − 2 × Q2 + Q1) / (Q3 − Q1)`, using nearest-rank quartiles. |
+| `analyze_age_times.py` | Produces the [2021–2025 category medians](../processed/age_time_by_edition.csv) and the [2025 finishing-time distributions by age category](../../age-time-distributions-2025.png). Ranked finishes require known sex and category and positive time. Categories are compared within the modern-label period and small groups retain their counts. |
 | `analyze_podiums.py` | Uses published overall rank to identify [first, second and third](../processed/podiums.csv) within each recorded sex group on every date. Also refreshes [period medians](../processed/podium_period_medians.csv) for the supplementary historical comparisons. |
 | `plot_edition_benchmarks.py`, `plot_finish_distributions.py`, `plot_podiums.py`, `plot_winning_times.py`, `plot_target_categories.py` | Rebuild the full-series benchmark and cutoff charts, 2025 histograms, all-edition podium and winner charts, and three 2024 category figures. The charts use one observation per race date, including the two 2016 dates. |
 | `check_cohort.py` | Reconciles every ranked 2025 performance time to the workbook exports and prints the impact of switching to gun time for all three races. Pass the same downloaded archive used for preparation. |
