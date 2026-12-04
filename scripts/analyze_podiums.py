@@ -6,8 +6,6 @@ from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 
-from adult_cohort import confirmed_adult
-
 INPUT = Path("data/processed/results.csv")
 OUTPUT = Path("data/processed/podiums.csv")
 EARLIER = {"2009", "2011", "2012", "2013", "2014"}
@@ -19,7 +17,7 @@ def main():
     groups = defaultdict(list)
     with INPUT.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if confirmed_adult(row) and row["rank"].isdigit() and row["sex"] in ("F", "M"):
+            if row["rank"].isdigit() and row["sex"] in ("F", "M"):
                 groups[(row["race_date"], row["distance_km"], row["sex"])].append(row)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

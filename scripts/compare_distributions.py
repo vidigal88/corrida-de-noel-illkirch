@@ -1,4 +1,4 @@
-"""Compare finish-time distributions across editions for both distances."""
+"""Compare finish-time distributions across editions for all three distances."""
 
 import csv
 import math
@@ -7,8 +7,6 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
-
-from adult_cohort import confirmed_adult
 
 INPUT = Path("data/processed/results.csv")
 OUTPUT = Path("data/processed")
@@ -32,7 +30,7 @@ def main():
     races = defaultdict(list)
     with INPUT.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if confirmed_adult(row) and row["rank"].isdigit() and row["time_seconds"]:
+            if row["rank"].isdigit() and row["time_seconds"]:
                 races[(row["distance_km"], row["race_date"])].append(Decimal(row["time_seconds"]))
     for times in races.values():
         times.sort()

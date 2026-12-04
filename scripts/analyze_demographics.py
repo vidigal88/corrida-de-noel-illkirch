@@ -1,4 +1,4 @@
-"""Audit the demographic summaries and compare editions of the Illkirch races."""
+"""Compare the sex and age-category composition of ranked fields on shared race dates."""
 
 import csv
 from collections import Counter, defaultdict
@@ -6,20 +6,18 @@ from datetime import date
 from itertools import combinations
 from math import comb
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
 
-from adult_cohort import confirmed_adult
+from chart_axes import plot_editions, year_ticks
+from race_distances import RACE_NAMES
 
 DATA = Path("data/processed")
-RESULTS = Path("data/processed/results.csv")
-ESPOIRS = {"ES", "ESPOIR"}
-EARLY = {2009, 2011, 2012, 2013, 2014}
-RECENT = set(range(2021, 2026))
 
 
 def read(name):
@@ -27,22 +25,38 @@ def read(name):
         return list(csv.DictReader(stream))
 
 
+def womens_chart(shares):
+    fig, ax = plt.subplots(figsize=(10.5, 5))
+    fig.subplots_adjust(left=.085, right=.78, top=.88, bottom=.16)
+    ax.set_title("Women as a share of finishers, 2001–2025", loc="left", weight="bold", fontsize=17)
+    ax.axhline(50, color="#ba3631", linestyle="--", linewidth=1.3)
+    ax.text(.015, 51, "50% · equal numbers of women and men", color="#a12f2c",
+            transform=ax.get_yaxis_transform(), fontsize=9)
+    for km, color in zip(RACE_NAMES, ("#00796e", "#985024", "#6554a4")):
+        points = sorted((date.fromisoformat(d), s["women"]) for (d, dist), s in shares.items() if dist == km)
+        plot_editions(ax, points, marker="o", markersize=4, color=color)
+        day, value = points[-1]
+        ax.annotate(f"{RACE_NAMES[km]} · {day.year} · {value:.1f}%", (day, value),
+                    xytext=(8, 0), textcoords="offset points", va="center", color=color, weight="bold")
+    year_ticks(ax, [date.fromisoformat(d) for d, _ in shares])
+    ax.set(ylim=(0, 65), xlabel="Race date", ylabel="Women (% of finishers)")
+    ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=.18)
+    fig.text(.085, .015, "Each percentage is women divided by women and men combined. All ages are included.", fontsize=9)
+    fig.savefig(DATA / "demography_by_edition.png", dpi=180)
+    plt.close(fig)
+
+
 def main():
     categories = Counter()
-    with RESULTS.open(encoding="utf-8", newline="") as stream:
+    with (DATA / "results.csv").open(newline="", encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
-            if confirmed_adult(row) and row["rank"].isdigit():
-                key = (
-                    row["race_date"],
-                    int(row["distance_km"]),
-                    row["sex"],
-                    row["age_category"],
-                )
-                categories[key] += 1
-    published = Counter()
-    for row in read("race_categories.csv"):
-        published[row["race_date"], int(row["distance_km"]), row["sex"], row["age_category"]] += int(row["finishers"])
-    if published != categories:
+            if row["rank"].isdigit():
+                categories[row["race_date"], row["distance_km"], row["sex"], row["age_category"]] += 1
+    published = {(r["race_date"], r["distance_km"], r["sex"], r["age_category"]): int(r["finishers"])
+                 for r in read("race_categories.csv")}
+    if categories != published:
         raise ValueError("Category counts differ from the ranked results")
 
     counts = defaultdict(Counter)
@@ -52,108 +66,41 @@ def main():
         group["known_sex"] += n * (sex in {"F", "M"})
         group["women"] += n * (sex == "F")
         group["known_category"] += n * bool(category)
-        group["espoirs"] += n * (category in ESPOIRS)
-        group["senior"] += n * (category in {"SE", "SENIOR"})
+        group["junior_or_younger"] += n * (category in {"MI", "CA", "CADET", "CADETTE", "JU", "JUNIOR"})
+        group["espoirs"] += n * (category in {"ES", "ESPOIR"})
+        group["seniors"] += n * (category in {"SE", "SENIOR"})
         group["modern_masters"] += n * (category.startswith("M") and category[1:].isdigit())
-
-    metrics = {"women": "known_sex", "espoirs": "known_category"}
     for row in read("race_comparison.csv"):
-        c = counts[row["race_date"], int(row["distance_km"])]
+        c = counts[row["race_date"], row["distance_km"]]
         if (c["women"], c["known_sex"] - c["women"], c["finishers"]) != tuple(
-            int(row[k]) for k in ("women", "men", "finishers")
-        ):
+                int(row[k]) for k in ("women", "men", "finishers")):
             raise ValueError("Sex counts differ from the race summary")
 
     shares = {}
+    extra = ["junior_or_younger", "seniors", "modern_masters"]
     with (DATA / "demography_by_edition.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["race_date", "distance_km", "finishers", "women", "known_sex",
-                         "women_pct", "espoirs", "known_category", "espoirs_pct"])
+                         "women_pct", "espoirs", "known_category", "espoirs_pct", *extra])
         for key, c in sorted(counts.items()):
-            shares[key] = {m: 100 * c[m] / c[den] for m, den in metrics.items()}
-            writer.writerow([*key, c["finishers"], c["women"], c["known_sex"],
-                             round(shares[key]["women"], 4), c["espoirs"], c["known_category"],
-                             round(shares[key]["espoirs"], 4)])
+            w, e = 100 * c["women"] / c["known_sex"], 100 * c["espoirs"] / c["known_category"]
+            shares[key] = {"women": w, "espoirs": e}
+            writer.writerow([*key, c["finishers"], c["women"], c["known_sex"], round(w, 4),
+                             c["espoirs"], c["known_category"], round(e, 4), *(c[k] for k in extra)])
+    womens_chart(shares)
 
-    fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
-    colors = ((5, "#00796e", "5 km"), (10, "#ad532d", "10 km"),
-              (21, "#6554a4", "Half marathon"))
-    for km, color, label in colors:
-        series = sorted((date.fromisoformat(d), s["women"]) for (d, dist), s in shares.items() if dist == km)
-        ax.plot(*zip(*series), marker="o", markersize=4, color=color, label=label)
-    ax.set(title="Women as a share of adult finishers", ylabel="Women (% of adult finishers)",
-           xlabel="Edition date", ylim=(0, 65))
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.grid(axis="y", alpha=0.25)
-    ax.legend(frameon=False, loc="upper left")
-    fig.savefig(DATA / "demography_by_edition.png", dpi=180)
-    plt.close(fig)
-
-    for (day, km), c in sorted(counts.items()):
-        if day[:4] in {"2021", "2025"}:
-            print(f"{day} {km} km: seniors {100*c['senior']/c['known_category']:.1f}%; "
-                  f"masters {100*c['modern_masters']/c['known_category']:.1f}%")
-
-    dates = sorted(day for day, km in counts if km == 5 and (day, 10) in counts)
-    for m in metrics:
-        differences = [shares[d, 5][m] - shares[d, 10][m] for d in dates]
-        pos = sum(gap > 0 for gap in differences)
-        neg = sum(gap < 0 for gap in differences)
-        n = pos + neg
-        p = min(1, 2 * sum(comb(n, k) for k in range(min(pos, neg) + 1)) / 2**n)
-        print(f"{m}: 5 km share higher on {pos}/{len(dates)} dates; "
-              f"median gap {median(differences):.2f} pp; two-sided sign p={p:.7f}; "
-              f"Bonferroni-adjusted p={min(1, p * 6):.7f}")
-        for km in (5, 10):
-            series = [(date.fromisoformat(d), s[m]) for (d, dist), s in sorted(shares.items()) if dist == km and d in dates]
-            slopes = [(b - a) * 3652.425 / (db - da).days for (da, a), (db, b) in combinations(series, 2)]
-            early, recent = [median(v for d, v in series if d.year in period) for period in (EARLY, RECENT)]
-            print(f"  {km} km: period medians {early:.2f} -> {recent:.2f}%; "
-                  f"shared-date median slope {median(slopes):+.2f} pp/decade")
+    # A date supplies one paired difference per measure, irrespective of field size.
+    for a, b in combinations(RACE_NAMES, 2):
+        dates = sorted(day for day, km in counts if km == a and (day, b) in counts)
+        for metric in ("women", "espoirs"):
+            gaps = [shares[d, a][metric] - shares[d, b][metric] for d in dates]
+            pos, neg = sum(g > 0 for g in gaps), sum(g < 0 for g in gaps)
+            n = pos + neg
+            p = min(1, 2 * sum(comb(n, k) for k in range(min(pos, neg) + 1)) / 2**n)
+            print(f"{RACE_NAMES[a]} minus {RACE_NAMES[b]}, {metric}: positive {pos}/{len(gaps)}, "
+                  f"mean {mean(gaps):.2f} pp, median {median(gaps):.2f} pp, "
+                  f"sign-test p={p:.7f}, adjusted p={min(1, 6*p):.7f}")
 
 
-    for first_km in (5, 10):
-        second_km = 21
-
-        shared_dates = sorted(
-            day
-            for day, km in counts
-            if km == first_km and (day, second_km) in counts
-        )
-
-        print(f"\n{first_km} km versus half marathon")
-        print(f"Shared dates: {', '.join(shared_dates)}")
-
-        for metric in metrics:
-            for km in (first_km, second_km):
-                series = [(date.fromisoformat(day), shares[day, km][metric]) for day in shared_dates]
-                slopes = [(b - a) * 3652.425 / (db - da).days
-                          for (da, a), (db, b) in combinations(series, 2)]
-                print(f"{metric}: {km} km shared-date median slope {median(slopes):+.2f} pp/decade")
-            differences = [
-                shares[day, first_km][metric]
-                - shares[day, second_km][metric]
-                for day in shared_dates
-            ]
-
-            positive = sum(gap > 0 for gap in differences)
-            negative = sum(gap < 0 for gap in differences)
-            non_ties = positive + negative
-
-            p_value = min(
-                1,
-                2 * sum(
-                    comb(non_ties, k)
-                    for k in range(min(positive, negative) + 1)
-                ) / 2**non_ties,
-            )
-
-            print(
-                f"{metric}: {first_km} km share higher on "
-                f"{positive}/{len(shared_dates)} dates; "
-                f"median gap {median(differences):.2f} percentage points; "
-                f"sign-test p={p_value:.7f}; "
-                f"adjusted p={min(1, p_value * 6):.7f}"
-            )
 if __name__ == "__main__":
     main()

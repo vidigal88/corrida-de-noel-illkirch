@@ -6,7 +6,7 @@ from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 
-from adult_cohort import confirmed_adult
+from race_distances import LENGTH_KM
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
         target_seconds = Decimal(args.minutes * 60)
         target_label = f"{args.minutes}min"
     elif args.distance == 21:
-        target_seconds = Decimal("6329.25")
+        target_seconds = LENGTH_KM["21"] * 300
         target_label = "6329.25sec"
     else:
         minutes = args.distance * 5
@@ -38,7 +38,7 @@ def main():
     groups = defaultdict(list)
     with args.input.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if not confirmed_adult(row) or row["distance_km"] != str(args.distance) or not row["rank"].isdigit():
+            if row["distance_km"] != str(args.distance) or not row["rank"].isdigit():
                 continue
             date = row["race_date"]
             groups[(date, "overall", "", "")].append(row)

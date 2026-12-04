@@ -1,4 +1,4 @@
-"""Plot the 2024 adult benchmark counts by category and sex for each distance."""
+"""Plot the 2024 benchmark counts by category and sex for each distance."""
 
 import csv
 from pathlib import Path
@@ -21,16 +21,19 @@ def figure(km):
         total = int(row["finishers_with_valid_time"])
         return f"{100 * count / total:.1f} %".replace(".", ","), f"{count} / {total}"
 
-    masters = sorted({int(category[1:]) for _, _, category in groups if category.startswith("M")})
-    categories = [("", "Ensemble"), ("ES", "Espoirs"), ("SE", "Seniors")]
+    masters = sorted({int(category[1:]) for _, _, category in groups if category.startswith("M") and category[1:].isdigit()})
+    labels = [("MI", "Minimes"), ("CA", "Cadets"), ("JU", "Juniors"),
+              ("ES", "Espoirs"), ("SE", "Seniors")]
+    present = {category for _, _, category in groups}
+    categories = [("", "Ensemble")] + [(code, label) for code, label in labels if code in present]
     categories.extend((f"M{i}", f"Masters {i}") for i in masters)
     percent, counts = rate(groups["overall", "", ""])
-    fig, ax = plt.subplots(figsize=(8, 8))
+    fig, ax = plt.subplots(figsize=(8, 9))
     fig.subplots_adjust(left=.07, right=.95, top=.75, bottom=.11)
     fig.text(.07, .95, "CORRIDA DE NOËL   /   ILLKIRCH-GRAFFENSTADEN   /   8 DÉCEMBRE 2024",
              fontsize=10, color="#006e69", weight="bold")
     fig.text(.07, .89, f"{title} ou moins", fontsize=18 if km == 21 else 24, weight="bold")
-    fig.text(.07, .83, f"{percent} des adultes retenus   ·   {counts} arrivants", fontsize=16)
+    fig.text(.07, .83, f"{percent} des arrivants chronométrés   ·   {counts}", fontsize=16)
     ax.set(xlim=(0, 1), ylim=(-.6, len(categories) + .7))
     ax.axis("off")
     for x, label in ((0, "Catégorie"), (.32, "Femmes"), (.67, "Hommes")):
@@ -48,7 +51,7 @@ def figure(km):
             else:
                 ax.text(x, y, "—", fontsize=11, color="#465958")
     fig.text(.07, .064, "Chaque fraction indique le nombre au seuil ou en dessous, sur les temps valides du groupe.", fontsize=9)
-    fig.text(.07, .038, "Source : Le-Sportif. Catégories adultes confirmées. Un tiret indique un groupe vide.", fontsize=9)
+    fig.text(.07, .038, "Source : Le-Sportif. Tous âges. Un tiret indique un groupe vide.", fontsize=9)
     fig.savefig(f"illkirch-{km}km-2024-{target_label}-categories.png", dpi=160)
     plt.close(fig)
 
