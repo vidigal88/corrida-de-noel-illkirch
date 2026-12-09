@@ -29,7 +29,7 @@ def table(headers, rows):
 def tables():
     races = read("race_comparison.csv")
     demography = read("demography_by_edition.csv")
-    cutoffs = [r for r in read("distribution_quantiles.csv") if r["percentile"] == "5"]
+    cutoffs = read("fastest_five_by_sex.csv")
     podiums = read("podiums.csv")
     shape = read("distribution_shape.csv")
     rows = defaultdict(list)
@@ -54,11 +54,16 @@ def tables():
                                 f"{clock(pace)}/km"])
         rows["placement"].append([name, clock(last["target_seconds"]), f"top {float(first['top_percentile']):.0f}% ({first_year})",
                                   f"top {float(last['top_percentile']):.0f}%"])
-        field = sorted((r for r in cutoffs if r["distance_km"] == km), key=lambda r: r["race_date"])
-        fastest = min(Decimal(r["time_seconds"]) for r in field)
-        years = ", ".join(r["race_date"][:4] for r in field if Decimal(r["time_seconds"]) == fastest)
-        rows["cutoffs"].append([name, f"{clock(field[0]['time_seconds'])} ({first_year})",
-                                clock(field[-1]["time_seconds"]), f"{clock(fastest)} ({years})"])
+        for sex, label in (("F", "Women"), ("M", "Men")):
+            field = sorted((r for r in cutoffs if r["distance_km"] == km and r["sex"] == sex),
+                           key=lambda r: r["race_date"])
+            first_time, last_time = (Decimal(r["time_seconds"]) for r in (field[0], field[-1]))
+            delta = last_time - first_time
+            change = "Same" if not delta else f"{clock(abs(delta))} {'slower' if delta > 0 else 'faster'}"
+            fastest = min(Decimal(r["time_seconds"]) for r in field)
+            dates = ", ".join(r["race_date"] for r in field if Decimal(r["time_seconds"]) == fastest)
+            rows["cutoffs"].append([name, label, f"{clock(first_time)} ({field[0]['race_date'][:4]})",
+                                    clock(last_time), change, f"{clock(fastest)} ({dates})"])
         podium_row = [name]
         for sex in ("F", "M"):
             thirds = [r for r in podiums if r["distance_km"] == km and r["sex"] == sex and r["sex_position"] == "3"]
@@ -75,7 +80,7 @@ def tables():
         "ages": ["Distance", "Junior or younger", "Espoirs", "Seniors", "Masters"],
         "typical": ["Distance", "Timed finishers in 2025", "Median finish", "Median pace"],
         "placement": ["Distance", "Finish at 5:00/km", "Place in first available edition", "Place in 2025"],
-        "cutoffs": ["Distance", "First available cutoff", "2025 cutoff", "Fastest cutoff in the series"],
+        "cutoffs": ["Distance", "Field", "First edition", "2025", "Change in cutoff time", "Fastest cutoff (race date)"],
         "podiums": ["Distance", "Fastest women’s third place", "Fastest men’s third place"],
         "skew": ["Distance", "Longer slow tail (moment skewness > 0)", "Middle half stretches farther toward slow times (quartile skewness > 0)"],
     }

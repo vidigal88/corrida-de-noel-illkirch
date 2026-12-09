@@ -124,21 +124,26 @@ Placement also depends on the comparison group. In the **2024 10 km**, 493 of 1,
 
 ## Did it get harder to finish in the fastest 5%?
 
-The cutoff is the time recorded at the edge of the fastest 5% of that day’s timed field. A lower cutoff means a faster run was needed. For example, the 2025 5 km had 876 finishers with times. The 44th fastest ran **18:14**, the cutoff for that edition.
+Only the **men’s 5 km** required a faster time in 2025 than in its first recorded edition. The women’s 5 km cutoff was almost identical in 2009 and 2025. In both the 10 km and the half marathon, the 2025 cutoffs were slower for women and men than in their respective first editions.
+
+Each cutoff is calculated within the women’s or men’s field on that race date. For example, 496 women and 380 men recorded a time in the 2025 5 km. The 25th-fastest woman ran **21:29** and the 19th-fastest man ran **17:09**. A finisher who matched or beat the cutoff for their field qualified. The position is rounded up to a whole finisher, and ties at the cutoff are included.
 
 <!-- table: cutoffs -->
 
-| Distance | First available cutoff | 2025 cutoff | Fastest cutoff in the series |
-| --- | --- | --- | --- |
-| 5 km | 18:25 (2009) | 18:14 | 17:31 (2021) |
-| 10 km | 36:42 (2001) | 39:00 | 36:42 (2001) |
-| Half marathon | 1:25:45 (2017) | 1:27:25 | 1:22:31 (2022) |
+| Distance | Field | First edition | 2025 | Change in cutoff time | Fastest cutoff (race date) |
+| --- | --- | --- | --- | --- | --- |
+| 5 km | Women | 21:27 (2009) | 21:29 | 0:02 slower | 19:58.42 (2019-12-08) |
+| 5 km | Men | 17:37 (2009) | 17:09 | 0:28 faster | 16:26 (2022-12-11) |
+| 10 km | Women | 43:30 (2001) | 45:51 | 2:21 slower | 42:25 (2022-12-11) |
+| 10 km | Men | 36:22 (2001) | 37:38 | 1:16 slower | 35:41 (2024-12-08) |
+| Half marathon | Women | 1:38:01 (2017) | 1:40:29 | 2:28 slower | 1:28:53 (2022-12-11) |
+| Half marathon | Men | 1:25:04 (2017) | 1:25:12 | 0:08 slower | 1:21:50 (2021-12-12) |
 
 <!-- end table -->
 
-![Fastest-5% cutoffs for every available edition with the first and latest annotated](fastest-five-percent-by-edition.png)
+![Women’s and men’s fastest-5% cutoff times by race date, with one panel per distance](fastest-five-percent-by-edition.png)
 
-From each distance’s first recorded edition to 2025, the cutoff got **11 seconds faster in the 5 km**, **2:18 slower in the 10 km** and **1 minute 40 seconds slower in the half marathon**. The change was uneven. The fastest 5 km cutoff came in 2021, while the fastest half-marathon cutoff came in 2022. These are relative positions in fields whose size and composition also changed. [Edition cutoffs](data/processed/distribution_quantiles.csv)
+The fastest cutoffs often came between the first and last editions. In the 10 km, women needed **42:25 in 2022** and men needed **35:41 in 2024**, the quickest cutoffs in their respective series. These comparisons describe what it took to qualify among the finishers present on each day. [Cutoffs, field sizes and cutoff positions for every edition](data/processed/fastest_five_by_sex.csv)
 
 ## Did podium finishers get faster?
 
@@ -166,7 +171,7 @@ Comparing each distance’s first recorded edition with 2025, **all three places
 
 **Age and finishing times.** The 2025 distributions overlap across age categories. Between 2021 and 2025 senior medians rose in the 10 km and half marathon for both women and men. In the 5 km they fell for senior women and rose for senior men. Small category counts and changes in who finished limit broader interpretation.
 
-**How has performance changed?** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. The fastest 5% became quicker over those endpoints only in the 5 km. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
+**How has performance changed?** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. Only the men’s 5 km required a faster time to reach the fastest 5% in 2025 than in its first recorded edition. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
 
 **What might explain it?** Bigger finisher fields and slower median times across these endpoints are consistent with running reaching a wider public. Race results record who finished and how long they took. Explaining *why* would require evidence about training, participation motives, footwear, nutrition, weather and course changes.
 
@@ -177,7 +182,7 @@ Comparing each distance’s first recorded edition with 2025, **all three places
 - **Sex and age.** Each date contributes one difference in proportions per pair of distances. The reported average is the arithmetic mean of those differences. The median gives the middle date after sorting the differences and is less sensitive to an unusual edition. For the 5 km versus 10 km women’s comparison they are 16.24 and 15.72 percentage points, respectively.
 - **Sign test.** The test asks whether the same distance tends to have the higher share across paired dates. Under the null, either distance is equally likely to have the higher share on a non-tied date. It does not test for a 50/50 split within a race. We apply a two-sided exact sign test to women’s share and espoir share for each of the three distance pairs, omit tied dates, and adjust for six tests using Bonferroni. Shared rules and returning runners limit the independence assumption. [Calculation](scripts/analyze_demographics.py)
 - **Pace and placement.** We count faster times plus half of exact ties, then divide by the number of valid times. A smaller percentage is closer to the front. Hypothetical equal times can occupy a range of positions. The half-marathon benchmark is fixed at **1:45:29.25** for comparability across editions. The 2024 rules list the course at 21.147 km, so the fixed time represents nominal half-marathon pace. [Placement code](scripts/analyze_target_time.py) · [2024 course lengths, article 2](https://assets.zyrosite.com/AoPezaQ1q1SZBEkR/ra-glement_corrida_2024.pdf-A85wykDP7esw9Jzv.pdf)
-- **Fastest 5% and podiums.** The cutoff is the published time at position `ceil(0.05 × valid times)` after sorting by time. Ties can put additional runners on the cutoff. Podiums use official overall rank within each recorded sex group. The optional period-median table identifies the editions used for each historical comparison. [Quantiles](data/processed/distribution_quantiles.csv) · [Supplementary podium period medians](data/processed/podium_period_medians.csv)
+- **Fastest 5% and podiums.** The cutoff is the published time at position `ceil(0.05 × valid times)` after sorting ranked finishers with valid times within each distance, date and recorded sex (F or M). Ties can put additional runners on the cutoff. Podiums use official overall rank within each recorded sex group. The optional period-median table identifies the editions used for each historical comparison. [Cutoffs by sex](data/processed/fastest_five_by_sex.csv) · [Supplementary podium period medians](data/processed/podium_period_medians.csv)
 - **Crossover times.** To reproduce the earlier question about when a runner would have placed better in an older field, the supplement compares every whole second within the observed time ranges shared by two editions. For first edition versus 2025 the last second favouring the earlier field was **18:42 for the 5 km** and **2:59:50 for the half marathon**. No tested second favoured the 2001 10 km. The direction can switch several times, so a last crossover alone cannot predict placement for every faster runner. [Time-by-time calculations](data/processed/distribution_comparisons.csv)
 
 For the women’s comparison, the 5 km exceeded the 10 km on **15 of 15** dates (adjusted p = 0.00037). Each shorter distance exceeded the half marathon on **eight of eight** dates (adjusted p = 0.0469 for each pair). For espoirs, the shorter distance had the higher share on **15 of 15** dates for 5 km versus 10 km, **seven of eight** for 5 km versus half marathon and **three of eight** for 10 km versus half marathon (adjusted p = 0.00037, 0.422 and 1.00). The descriptive date counts apply directly to these editions.

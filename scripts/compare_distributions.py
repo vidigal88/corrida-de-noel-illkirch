@@ -28,14 +28,26 @@ def midrank_percent(times, seconds):
 
 def main():
     races = defaultdict(list)
+    times_by_sex = defaultdict(list)
     with INPUT.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             if row["rank"].isdigit() and row["time_seconds"]:
-                races[(row["distance_km"], row["race_date"])].append(Decimal(row["time_seconds"]))
+                race = row["distance_km"], row["race_date"]
+                time = Decimal(row["time_seconds"])
+                races[race].append(time)
+                if row["sex"] in ("F", "M"):
+                    times_by_sex[(*race, row["sex"])].append(time)
     for times in races.values():
         times.sort()
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    with (OUTPUT / "fastest_five_by_sex.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["distance_km", "race_date", "sex", "valid_times", "cutoff_position", "time_seconds"])
+        for group, times in sorted(times_by_sex.items()):
+            position = math.ceil(len(times) / 20)
+            writer.writerow([*group, len(times), position, sorted(times)[position - 1]])
+
     with (OUTPUT / "distribution_quantiles.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["distance_km", "race_date", "valid_times", "percentile", "time_seconds"])
