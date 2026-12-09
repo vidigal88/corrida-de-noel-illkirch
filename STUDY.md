@@ -62,9 +62,19 @@ The 2025 results below show the distribution for **each recorded age category**,
 
 ![Finishing-time distributions by age category and sex in the three 2025 races](age-time-distributions-2025.png)
 
+The boxplot includes every category. For the comparison below, a category qualifies when at least **15 finishers of the same sex** recorded a valid time in that distance. The table shows the qualifying category with the lowest median in each panel.
+
+| Distance | Women’s category | Median time | Women in category | Men’s category | Median time | Men in category |
+| --- | --- | --- | ---: | --- | --- | ---: |
+| 5 km | Masters 2 (M2) | 29:50.5 | 38 | Cadet (CA) | 20:43 | 15 |
+| 10 km | Masters 2 (M2) | 55:51 | 51 | Junior (JU) | 48:01.5 | 20 |
+| Half marathon | Masters 2 (M2) | 2:02:08 | 51 | Espoir (ES) | 1:46:30 | 68 |
+
+Among the qualifying groups in 2025, Masters 2 women had the lowest median at all three distances. For men, cadets had the lowest median in the 5 km, juniors in the 10 km and espoirs in the half marathon. Some gaps were small. In the men’s half marathon, just nine seconds separated the espoir median (1:46:30) from the Masters 1 median (1:46:39).
+
 In the women’s 5 km panel, the middle half of the 209 seniors finished between **27:16 and 34:47**. The middle half of the 59 Masters 0 finishers fit entirely inside that interval, from **28:23 to 34:08.5**. The red median lines are just 36 seconds apart. This overlap shows how much finishing times can vary even among runners in the same age category.
 
-Across the three distances, among 2025 senior women the median was **30:46** in the 5 km, **58:29** in the 10 km and **2:04:39** in the half marathon. For senior men the corresponding medians were **23:43**, **49:28** and **1:49:02**. These compare different people and races. Several categories contain fewer than ten finishers, so a single performance can noticeably change their median.
+Across the three distances, among 2025 senior women the median was **30:46** in the 5 km, **58:29** in the 10 km and **2:04:39** in the half marathon. For senior men the corresponding medians were **23:43**, **49:28** and **1:49:02**. These compare different people and races.
 
 ### How did category medians change?
 
