@@ -45,6 +45,14 @@ def main():
                 target_seconds=target, faster_target=faster, tied_target=tied,
                 top_percentile=f"{100 * (Decimal(faster) + Decimal(tied) / 2) / len(times):.2f}" if times else "",
             ))
+    with (OUTPUT.parent / "median_times_by_sex.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["race_date", "distance_km", "sex", "valid_times", "median_seconds"])
+        for (date, distance), rows in sorted(groups.items()):
+            for sex in ("F", "M"):
+                times = [Decimal(r["time_seconds"]) for r in rows if r["sex"] == sex and r["time_seconds"]]
+                if times:
+                    writer.writerow([date, distance, sex, len(times), statistics.median(times)])
     category_path = OUTPUT.parent / "race_categories.csv"
     with category_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")

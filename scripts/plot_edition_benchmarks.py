@@ -1,4 +1,4 @@
-"""Show placement at 5:00/km and the fastest-5% cutoff at every recorded edition."""
+"""Show placement at 5:00/km, median times and the fastest-5% cutoff at every recorded edition."""
 
 import csv
 from collections import defaultdict
@@ -24,13 +24,20 @@ def main():
         for row in csv.DictReader(stream):
             placements[row["distance_km"]].append(
                 (date.fromisoformat(row["race_date"]), float(row["top_percentile"])))
-    cutoffs = defaultdict(list)
-    with (DATA / "fastest_five_by_sex.csv").open(newline="", encoding="utf-8") as stream:
-        for row in csv.DictReader(stream):
-            cutoffs[row["distance_km"], row["sex"]].append(
-                (date.fromisoformat(row["race_date"]), float(row["time_seconds"])))
+    times = defaultdict(list)
+    for metric, filename, column in (
+        ("cutoff", "fastest_five_by_sex.csv", "time_seconds"),
+        ("median", "median_times_by_sex.csv", "median_seconds"),
+    ):
+        with (DATA / filename).open(newline="", encoding="utf-8") as stream:
+            for row in csv.DictReader(stream):
+                times[metric, row["distance_km"], row["sex"]].append(
+                    (date.fromisoformat(row["race_date"]), float(row[column])))
 
     for metric, title, caption, output in (
+        ("median", "Median finishing times by race edition",
+         "Each point is the middle finishing time for women or men in that race. Lower times are faster.",
+         "median-finishing-times-by-edition.png"),
         ("placement", "Where did 5:00/km place a runner?", "Lower percentages mean a place closer to the front.",
          "pace-placement-by-edition.png"),
         ("cutoff", "What time qualified for the fastest 5%?",
@@ -56,7 +63,7 @@ def main():
                 for sex, name, line_color, marker in (
                     ("F", "Women", "#00796e", "o"), ("M", "Men", "#985024", "^")
                 ):
-                    points = cutoffs[km, sex]
+                    points = times[metric, km, sex]
                     plot_editions(ax, points, color=line_color, marker=marker, markersize=4, label=name)
                     dates.extend(day for day, _ in points)
                 if ax is axes[0]:

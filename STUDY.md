@@ -100,6 +100,10 @@ For each distance, we compare the first available ranking with 2025, using all r
 
 Half of the field finished on either side of the median, allowing for ties. The pace alongside it uses the standard length of each distance, including **21.0975 km** for the half marathon, and is rounded to the nearest second per kilometre.
 
+![Median finishing times for women and men by race date, with one panel per distance](median-finishing-times-by-edition.png)
+
+Women and men each took longer at the median in 2025 than in the first available edition at every distance. The largest increases were in the 10 km. From 2001 to 2025 the women’s median rose from **52:38 to 58:46** and the men’s from **44:31.5 to 49:33**. The series also shows reversals. From 2024 to 2025, the 5 km median fell for both women and men, while the 10 km and half-marathon medians rose for both. Each point describes the finishers with a recorded sex and valid time on that race date. [Median times and field sizes by sex and edition](data/processed/median_times_by_sex.csv)
+
 ![Finishing-time distributions with median time, median pace and the 5:00/km benchmark for each race](finish-time-distributions-2025.png)
 
 Each bar gives the percentage of that race’s finishers in a time interval. The intervals span five minutes for the 5 km and 10 km and ten minutes for the half marathon. The red median line lies to the right of the dashed 5:00/km line in all three races. More than half the field ran slower than 5:00/km in each.
