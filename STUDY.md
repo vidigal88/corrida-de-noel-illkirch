@@ -2,7 +2,7 @@
 
 Women made up a larger proportion of 5 km finishers than of 10 km finishers on every one of their 15 shared race dates in Illkirch. On the eight dates with all three distances, the half marathon had the lowest proportion. By 2025 women made up **57% of 5 km finishers, 46% of 10 km finishers and 34% of half-marathon finishers**.
 
-In 2025, a pace of **5:00 per kilometre** would have placed a runner in the **top 31% of the 5 km, 35% of the 10 km and 31% of the half marathon**.
+In 2025, the finishing times equivalent to **5:00 per kilometre over the standard distances** would have placed a runner in the **top 31% of the 5 km, 35% of the 10 km and 31% of the half marathon**.
 
 ## Which races and finishers are included?
 
@@ -42,7 +42,7 @@ Above the **dashed red 50% line**, more women than men finished the race. In the
 
 The 5 km included a higher share of **juniors, cadets and minimes combined** than the 10 km on all 15 shared dates. The half marathon had the smallest share on all eight dates with all three races. Eligibility helps explain the difference. In 2025 the youngest eligible birth years were **2012 for the 5 km, 2010 for the 10 km and 2008 for the half marathon**. The 2024 rules also opened the shorter distances to younger categories. These field differences reflect who could enter as well as who chose a distance and finished. [2024 organizer rules, article 3](https://assets.zyrosite.com/AoPezaQ1q1SZBEkR/ra-glement_corrida_2024.pdf-A85wykDP7esw9Jzv.pdf)
 
-The table compares **2021 → 2025**, when all three races used modern masters categories. Each percentage uses finishers with a recorded category in that race and year. In 2025, juniors and younger runners turned 18 or younger during the calendar year, espoirs turned 19–21, seniors 22–33 and masters 34 or older. Thirteen ranked finishes lack a category across the whole archive. [Full age brackets](#what-do-the-age-categories-mean)
+The table compares **2021 and 2025**, the first and last of the five most recent editions in this study. Each percentage uses finishers with a recorded category in that race and year. In 2025, juniors and younger runners turned 18 or younger during the calendar year, espoirs turned 19–21, seniors 22–33 and masters 34 or older. Thirteen ranked finishes lack a category across the whole archive. [Full age brackets](#what-do-the-age-categories-mean)
 
 <!-- table: ages -->
 
@@ -78,7 +78,7 @@ Across the three distances, among 2025 senior women the median was **30:46** in 
 
 ### How did category medians change?
 
-The comparison covers **2021–2025**, five shared editions in which the source uses modern M0–M10 labels for masters. Earlier editions use broader veteran groups with different boundaries, and a senior category that included older runners before M0 appeared. We therefore do not join the older and newer labels in one series. A category represents a new set of finishers each year, and category assignment uses birth year rather than exact race-day age. The modern categories are comparable as approximate age bands across these editions, with the published categories and season rules as the reference. [Historical masters definitions](https://www.athle.fr/Reglement/Reglementation_Hors-Stade_2019.pdf) · [2025–26 category definitions](https://www.lecacb.fr/wp-content/uploads/2025/07/Informations-inscriptions-2025-2026.pdf)
+We use the **five most recent editions in the study (2021–2025)** for all three distances. All five used the modern masters categories, which were already present in the 2019 results. The comparisons follow each published age category across successive fields of finishers. [Historical masters definitions](https://www.athle.fr/Reglement/Reglementation_Hors-Stade_2019.pdf) · [2025–26 category definitions](https://www.lecacb.fr/wp-content/uploads/2025/07/Informations-inscriptions-2025-2026.pdf)
 
 For senior women, the 10 km median rose from **54:57 in 2021** to **58:29 in 2025**, and the half-marathon median rose from **1:55:16.5** to **2:04:39**. For senior men, those medians rose from **46:24 to 49:28** and from **1:41:16 to 1:49:02**. In the 5 km, the senior women’s median fell from **31:54.5 to 30:46**, while the senior men’s median rose from **23:08 to 23:43**.
 
@@ -126,7 +126,7 @@ In the **2025 5 km**, **270 of 876** finishers ran faster than 25:00. A runner a
 
 ![Relative placement at 5:00/km at every edition of the 5 km, 10 km and half marathon](pace-placement-by-edition.png)
 
-In 2024, a pace of **5:00/km** would have placed a runner **161st in the 5 km**, **494th in the 10 km** and **368th in the half marathon**.
+In 2024, the same fixed benchmark times would have placed a runner **161st in the 5 km**, **494th in the 10 km** and **368th in the half marathon**.
 
 Within the 10 km senior category, the same 50-minute finish would have ranked **44th among 260 women** or **158th among 261 men**. The charts give the counts for each category at that pace or faster. [5 km categories](illkirch-5km-2024-25min-categories.png) · [10 km categories](illkirch-10km-2024-50min-categories.png) · [Half-marathon categories](illkirch-21km-2024-6329.25sec-categories.png)
 
@@ -175,7 +175,7 @@ Comparing each distance’s first recorded edition with 2025, **all three places
 
 ## Did the podium and fastest 5% get harder to reach as 5:00/km runners moved up?
 
-In the **men’s 5 km**, all three patterns appeared together. Across 15 editions, third place got about **6 seconds faster per year**, the fastest-5% cutoff got **4 seconds faster per year**, and a 25-minute finish moved **0.29 percentage points closer to the front per year**. In the **women’s 5 km**, both competitive cutoffs also got faster, but a 25-minute finish moved **0.47 points farther back per year**.
+In the **men’s 5 km**, all three patterns appeared together. Across 15 editions, third place got about **6 seconds faster per year**, the fastest-5% cutoff got **4 seconds faster per year**, and a 25-minute finish moved **0.29 percentage points closer to the front per year**. In the **women’s 5 km**, third place and the fastest-5% cutoff also trended faster. For a 25-minute finish, the trend across all 15 editions was **0.47 percentage points farther back per year**, even though that time placed closer to the front in 2025 than in 2009.
 
 The table uses every recorded edition of each distance. For the three time columns, a minus sign means a faster time. For placement, a minus sign means that fewer finishers of the same sex were ahead at 5:00/km, counting ties at half weight. For example, a move from the top 35% to the top 34% is a one-percentage-point improvement. Absolute place also depends on field size.
 
@@ -196,7 +196,7 @@ The table uses every recorded edition of each distance. For the three time colum
 
 **What does † mean?** The table uses all editions. As a sensitivity check, we recalculate the trend after temporarily leaving out each edition in turn. For the women’s 10 km cutoff, leaving out 2025 gives **−0.28 seconds per year** and leaving out 2024 gives **−0.20**, compared with **+0.86** using all editions. Either omission changes the answer from slightly slower to slightly faster. A † flags a direction that reverses or reaches zero in this check. For this cutoff, the data support no clear direction. The check measures sensitivity to one edition and provides no test of statistical significance. [Trend estimates and leave-one-edition-out ranges](data/processed/field_trends.csv) · [Calculation](scripts/analyze_field_trends.py)
 
-- **5 km (2009–2025).** The median got slower for both sexes. For women, the share finishing ahead of 25:00 grew even as the median moved later. The median tracks the middle finisher, whereas placement at 25:00 depends on how many women finished ahead of that particular time.
+- **5 km (2009–2025).** The median trended slower for both sexes. In the women’s race, **24 of 91 (26.4%)** beat 25:00 in 2009. That share fell to **8 of 97 (8.2%)** in the next recorded edition, 2011, and reached **77 of 496 (15.5%)** in 2025. The low shares in several early editions help explain how the full-series trend can point upward even though the share ended below its 2009 value.
 - **10 km (2001–2025).** Third place got faster, particularly for women. Both fastest-5% slopes were under one second per year in magnitude and changed direction when one edition was omitted. A 50-minute finish moved closer to the front for both sexes.
 - **Half marathon (2017–2025).** Women’s third place got faster across the eight editions. The men’s third-place trend also pointed toward faster times, but its direction depended on the edition omitted. The fastest-5% cutoff tended toward slower times for both sexes, with both directions sensitive to single editions. At 1:45:29.25, placement improved for men and tended to improve for women, whose estimate was also sensitive to one edition.
 
@@ -206,9 +206,9 @@ The table uses every recorded edition of each distance. For the three time colum
 
 **Age and finishing times.** The 2025 distributions overlap across age categories. Between 2021 and 2025 senior medians rose in the 10 km and half marathon for both women and men. In the 5 km they fell for senior women and rose for senior men. Small category counts and changes in who finished limit broader interpretation.
 
-**How has performance changed?** Across editions, third-place times tended to get faster in all six fields. Only in the 5 km did the fastest-5% cutoff consistently trend faster for both sexes under the leave-one-edition-out check. Placement at 5:00/km tended to improve in five fields, with the women’s 5 km the exception.
+**How has performance changed?** Across editions, third-place times tended to get faster in all six fields. Only in the 5 km did the fastest-5% cutoff consistently trend faster for both sexes under the leave-one-edition-out check. The full-series placement trend at 5:00/km pointed closer to the front in five fields and farther back in the women’s 5 km. The women’s half-marathon placement and men’s half-marathon third-place trends were sensitive to omitting a single edition.
 
-**First versus last edition.** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. Only the men’s 5 km required a faster time to reach the fastest 5% in 2025 than in its first recorded edition. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
+**First versus last edition.** At all three distances, the fixed benchmark time placed closer to the front of the combined field in 2025 than in the first available edition. Only the men’s 5 km required a faster time to reach the fastest 5% in 2025 than in its first recorded edition. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
 
 **What might explain it?** In all three distances, more people finished in 2025 than in the first available edition, and the median finisher took longer. One possible explanation is that the race attracted a wider public. Race results record who finished and how long they took. Explaining *why* would require evidence about training, participation motives, footwear, nutrition, weather and course changes. [Comparison of median finishing times](#how-did-the-median-finishing-time-change-from-the-first-edition-to-2025)
 
