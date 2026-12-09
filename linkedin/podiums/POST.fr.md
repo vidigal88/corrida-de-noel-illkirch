@@ -1,15 +1,15 @@
-**Courir 10 km en 30 minutes et manquer le podium ? À Illkirch, en 2001, c’est ce qui serait arrivé.**
+**À Illkirch, peut-on gagner des places à 5 min/km alors que le podium devient plus rapide ?**
 
-Cette année-là, les trois premiers hommes de la Corrida de Noël ont terminé en **29 min 45 s, 29 min 53 s et 29 min 57 s**. Douze secondes séparaient le premier du troisième.
+Sur le **5 km masculin**, le troisième a terminé en **16 min 07 s en 2009**, contre **14 min 53 s en 2025**. Les 15 éditions dessinent une tendance d’environ 6 secondes de moins par an pour monter sur le podium. Pourtant, un homme qui courait en **25 minutes** se situait plus près de la tête en 2025. En 2009, 62 % des hommes couraient plus vite que lui. En 2025, ils étaient 51 %.
 
-J’ai comparé les podiums des **24 éditions du 10 km** pour lesquelles j’ai retrouvé les classements entre 2001 et 2025. Chez les hommes, le meilleur chrono à la troisième place reste celui de 2001. Chez les femmes, c’est en **2024** que la troisième marche s’est jouée le plus vite. Les trois premières ont terminé en **34 min 23 s, 35 min 32 s et 36 min 32 s**.
+Sur le **10 km féminin**, on retrouve les deux phénomènes. La troisième place s’est jouée en **38 min 16 s en 2001** et en **36 min 32 s en 2024**, le meilleur chrono à cette place sur les 24 éditions étudiées. Dans ces mêmes éditions, **50 minutes** correspondaient environ aux **31 % de femmes les plus rapides** en 2001, puis aux **16 % les plus rapides** en 2024.
 
-Sur les graphiques, suivez la ligne de la troisième place pour voir quel chrono permettait de monter sur le podium à chaque édition. Le cercle repère la troisième place la plus rapide de chaque série.
+Le premier graphique suit les podiums féminins et masculins sur **5 km, 10 km et semi-marathon**. Le second montre où se situait un chrono équivalent à **5 min/km** dans chacun de ces pelotons, édition par édition.
 
-L’étude couvre aussi le **5 km** et le **semi-marathon**, avec une analyse des temps par sexe et par catégorie d’âge. [Retrouvez l’étude, les données et le code Python sur GitHub.](https://github.com/vidigal88/corrida-de-noel-illkirch/blob/main/STUDY.md)
+[Retrouvez l’étude complète, les analyses par sexe et catégorie d’âge, les données et le code Python sur GitHub.](https://github.com/vidigal88/corrida-de-noel-illkirch/blob/main/STUDY.md)
 
 [Les deux diapositives en PDF](podiums-illkirch.fr.pdf)
 
-![Les podiums féminins et masculins des 24 éditions du 10 km.](01-podiums-10-km.png)
+![Les trois premières places chez les femmes et les hommes sur 5 km, 10 km et semi-marathon.](01-podiums-trois-distances.png)
 
-![Les trois premières places chez les femmes et les hommes sur 5 km, 10 km et semi-marathon.](02-podiums-trois-distances.png)
+![Classement relatif à 5 min/km parmi les femmes et parmi les hommes pour chaque édition des trois courses.](02-classement-5min-km.png)
