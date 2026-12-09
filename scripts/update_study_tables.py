@@ -50,8 +50,12 @@ def tables():
             age_row.append(" → ".join(f"{p:.1f}%" for p in shares))
         rows["ages"].append(age_row)
         pace = Decimal(last["median_pace_seconds_per_km"]).quantize(Decimal(1), rounding=ROUND_HALF_UP)
-        rows["typical"].append([name, f"{int(last['valid_times']):,}", clock(last["median_time_seconds"]),
-                                f"{clock(pace)}/km"])
+        first_median = Decimal(first["median_time_seconds"])
+        last_median = Decimal(last["median_time_seconds"])
+        change = last_median - first_median
+        change_label = "Same" if not change else f"{clock(abs(change))} {'longer' if change > 0 else 'shorter'}"
+        rows["typical"].append([name, f"{clock(first_median)} ({first_year})", clock(last_median),
+                                change_label, f"{int(last['valid_times']):,}", f"{clock(pace)}/km"])
         rows["placement"].append([name, clock(last["target_seconds"]), f"top {float(first['top_percentile']):.0f}% ({first_year})",
                                   f"top {float(last['top_percentile']):.0f}%"])
         for sex, label in (("F", "Women"), ("M", "Men")):
@@ -78,7 +82,7 @@ def tables():
         "coverage": ["Distance", "First–latest ranking", "Editions", "Ranked finishes", "Valid times"],
         "women": ["Distance", "Women in first available edition", "Women / known-sex finishers in 2025", "Women in 2025"],
         "ages": ["Distance", "Junior or younger", "Espoirs", "Seniors", "Masters"],
-        "typical": ["Distance", "Timed finishers in 2025", "Median finish", "Median pace"],
+        "typical": ["Distance", "First available median (year)", "2025 median", "Change in median", "Timed finishers in 2025", "2025 median pace"],
         "placement": ["Distance", "Finish at 5:00/km", "Place in first available edition", "Place in 2025"],
         "cutoffs": ["Distance", "Field", "First edition", "2025", "Change in cutoff time", "Fastest cutoff (race date)"],
         "podiums": ["Distance", "Fastest women’s third place", "Fastest men’s third place"],

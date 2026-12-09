@@ -84,15 +84,17 @@ For senior women, the 10 km median rose from **54:57 in 2021** to **58:29 in 202
 
 The analysis includes ranked finishers of all ages with recorded sex, category and a valid time. Four ranked 10 km entries in 2021–2022 have missing categories and cannot be assigned to a category. All 4,190 ranked 2025 finishers are included in the distribution chart. Entry age rules differ by distance, and race conditions, route changes and time cutoffs can also affect the observed fields. [Category definitions](#what-do-the-age-categories-mean) · [Edition-level medians and counts](data/processed/age_time_by_edition.csv) · [Analysis code](scripts/analyze_age_times.py)
 
-## What was a typical finishing time and pace in 2025?
+## How did the median finishing time change from the first edition to 2025?
+
+For each distance, we compare the first available ranking with 2025, using all ranked finishers with a valid time and combining women and men of all ages. The median was higher in 2025 for all three distances. The table compares two editions per distance. [Median times for every edition](data/processed/race_comparison.csv)
 
 <!-- table: typical -->
 
-| Distance | Timed finishers in 2025 | Median finish | Median pace |
-| --- | --- | --- | --- |
-| 5 km | 876 | 28:52.5 | 5:47/km |
-| 10 km | 1,752 | 54:23.5 | 5:26/km |
-| Half marathon | 1,562 | 1:55:05.5 | 5:27/km |
+| Distance | First available median (year) | 2025 median | Change in median | Timed finishers in 2025 | 2025 median pace |
+| --- | --- | --- | --- | --- | --- |
+| 5 km | 25:28 (2009) | 28:52.5 | 3:24.5 longer | 876 | 5:47/km |
+| 10 km | 45:44.5 (2001) | 54:23.5 | 8:39 longer | 1,752 | 5:26/km |
+| Half marathon | 1:47:57 (2017) | 1:55:05.5 | 7:08.5 longer | 1,562 | 5:27/km |
 
 <!-- end table -->
 
@@ -173,7 +175,7 @@ Comparing each distance’s first recorded edition with 2025, **all three places
 
 **How has performance changed?** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. Only the men’s 5 km required a faster time to reach the fastest 5% in 2025 than in its first recorded edition. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
 
-**What might explain it?** Bigger finisher fields and slower median times across these endpoints are consistent with running reaching a wider public. Race results record who finished and how long they took. Explaining *why* would require evidence about training, participation motives, footwear, nutrition, weather and course changes.
+**What might explain it?** In all three distances, more people finished in 2025 than in the first available edition, and the median finisher took longer. One possible explanation is that the race attracted a wider public. Race results record who finished and how long they took. Explaining *why* would require evidence about training, participation motives, footwear, nutrition, weather and course changes. [Comparison of median finishing times](#how-did-the-median-finishing-time-change-from-the-first-edition-to-2025)
 
 ## Methods and source notes
 
