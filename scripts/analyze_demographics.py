@@ -27,7 +27,7 @@ def read(name):
 
 def womens_chart(shares):
     fig, ax = plt.subplots(figsize=(10.5, 5))
-    fig.subplots_adjust(left=.085, right=.78, top=.88, bottom=.16)
+    fig.subplots_adjust(left=.085, right=.78, top=.88, bottom=.12)
     ax.set_title("Women among ranked finishers of all ages, 2001–2025", loc="left", weight="bold", fontsize=17)
     ax.axhline(50, color="#c62228", linestyle=(0, (6, 3)), linewidth=2.2, zorder=1.8)
     ax.text(.015, 52, "50% · equal numbers of women and men", color="#a51b21", weight="bold",
@@ -43,7 +43,6 @@ def womens_chart(shares):
     ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", alpha=.18)
-    fig.text(.085, .015, "Each percentage is women divided by women and men combined. All ages are included.", fontsize=9)
     fig.savefig(DATA / "demography_by_edition.png", dpi=180)
     plt.close(fig)
 
