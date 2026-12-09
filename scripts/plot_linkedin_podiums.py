@@ -108,7 +108,7 @@ def pace_slide():
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.spines["bottom"].set_color("#aebbb8")
         ax.tick_params(length=0, pad=4, labelsize=10, colors=INK)
-    fig.text(.07, .065, "Part des arrivants du même sexe devant le chrono de référence. Les ex æquo comptent pour moitié.",
+    fig.text(.07, .065, "Part des arrivants du même sexe devant le chrono de référence.",
              fontsize=10, color=INK)
     fig.text(.07, .045, "Chronos calculés sur les distances standard (21,0975 km pour le semi-marathon).",
              fontsize=10, color=INK)
