@@ -78,7 +78,21 @@ def tables():
         field = [r for r in shape if r["distance_km"] == km]
         rows["skew"].append([name, *(f"{sum(Decimal(r[col]) > 0 for r in field)} of {len(field)}"
                                      for col in ("moment_skewness", "quartile_skewness"))])
+    trends = read("field_trends.csv")
+    for km, name in RACE_NAMES.items():
+        for sex, label in (("F", "Women"), ("M", "Men")):
+            group = {r["measure"]: r for r in trends if r["distance_km"] == km and r["sex"] == sex}
+            edition = group["third_seconds"]
+            period = f"{edition['first_date'][:4]}–{edition['last_date'][:4]} ({edition['editions']})"
+            values = []
+            for measure in ("third_seconds", "top_five_seconds", "median_seconds", "placement_pp"):
+                row = group[measure]
+                sensitive = float(row["omit_one_min"]) <= 0 <= float(row["omit_one_max"])
+                values.append(f"{float(row['slope_per_year']):+.2f}" + ("†" if sensitive else ""))
+            rows["trends"].append([name, label, period, *values])
     headers = {
+        "trends": ["Distance", "Field", "Years (editions)", "Third place (s/yr)", "Fastest 5% (s/yr)",
+                   "Median (s/yr)", "5:00/km placement (pp/yr)"],
         "coverage": ["Distance", "First–latest ranking", "Editions", "Ranked finishes", "Valid times"],
         "women": ["Distance", "Women in first available edition", "Women / known-sex finishers in 2025", "Women in 2025"],
         "ages": ["Distance", "Junior or younger", "Espoirs", "Seniors", "Masters"],

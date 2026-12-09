@@ -171,13 +171,40 @@ Comparing each distance’s first recorded edition with 2025, **all three places
 
 **Winning and making the podium can peak in different years.** In the half marathon the fastest women’s win was **1:18:57.17 in 2019**, while the fastest women’s third place came in 2022. For men the fastest win was **1:07:44 in 2022** and the fastest third place came in 2021. In the 10 km the fastest women’s win was **34:23 in 2024** and the fastest men’s win was **29:29 in 2004**. The men’s 5 km mark was **14:09 in 2025**. The women’s 5 km winners in 2018 and 2019 both ran about **17:07**. The 2018 source gives whole seconds, while 2019 reports **17:07.48**. That precision leaves the ordering of those two performances uncertain. [Winning times by edition](winning-times-by-edition.png)
 
+## Did the podium and fastest 5% get harder to reach as 5:00/km runners moved up?
+
+In the **men’s 5 km**, all three patterns appeared together. Across 15 editions, third place got about **6 seconds faster per year**, the fastest-5% cutoff got **4 seconds faster per year**, and a 25-minute finish moved **0.29 percentage points closer to the front per year**. In the **women’s 5 km**, both competitive cutoffs also got faster, but a 25-minute finish moved **0.47 points farther back per year**.
+
+The table uses every recorded edition of each distance. For the three time columns, a minus sign means a faster time. For placement, a minus sign means that fewer finishers of the same sex were ahead at 5:00/km, counting ties at half weight. For example, a move from the top 35% to the top 34% is a one-percentage-point improvement. Absolute place also depends on field size.
+
+<!-- table: trends -->
+
+| Distance | Field | Years (editions) | Third place (s/yr) | Fastest 5% (s/yr) | Median (s/yr) | 5:00/km placement (pp/yr) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 km | Women | 2009–2025 (15) | -10.01 | -8.87 | +8.11 | +0.47 |
+| 5 km | Men | 2009–2025 (15) | -5.88 | -4.01 | +3.10 | -0.29 |
+| 10 km | Women | 2001–2025 (24) | -6.01 | +0.86† | +9.81 | -0.40 |
+| 10 km | Men | 2001–2025 (24) | -0.99 | -0.56† | +8.62 | -0.90 |
+| Half marathon | Women | 2017–2025 (8) | -33.02 | +17.46† | +45.68 | -0.42† |
+| Half marathon | Men | 2017–2025 (8) | -15.13† | +2.09† | +36.98 | -1.40 |
+
+<!-- end table -->
+
+† The estimated direction changes or reaches zero when one edition is omitted. Each slope is the median annual change across all pairs of race dates (the Theil–Sen slope). February and December 2016 count separately. The dagger measures sensitivity to individual editions. These descriptive slopes summarize the archive, and individual years can move in either direction. [Trend estimates and leave-one-edition-out ranges](data/processed/field_trends.csv) · [Calculation](scripts/analyze_field_trends.py)
+
+- **5 km (2009–2025).** The median got slower for both sexes. For women, the share finishing ahead of 25:00 grew even as the median moved later. The median tracks the middle finisher, whereas placement at 25:00 depends on how many women finished ahead of that particular time.
+- **10 km (2001–2025).** Third place got faster, particularly for women. Both fastest-5% slopes were under one second per year in magnitude and changed direction when one edition was omitted. A 50-minute finish moved closer to the front for both sexes.
+- **Half marathon (2017–2025).** Women’s third place got faster across the eight editions. The men’s third-place trend also pointed toward faster times, but its direction depended on the edition omitted. The fastest-5% cutoff tended toward slower times for both sexes, with both directions sensitive to single editions. At 1:45:29.25, placement improved for men and tended to improve for women, whose estimate was also sensitive to one edition.
+
 ## Conclusions
 
 **Who finishes?** Women’s share increased from the first available edition to 2025 in all three distances. The 5 km consistently had the highest share on shared dates and a women’s majority in **2024 and 2025**. The 10 km rose from **16.7% in 2001 to 46.4% in 2025**. The half marathon rose from **21.3% in 2017 to 34.3% in 2025**. The 5 km also reached a younger field, helped by entry rules that allowed younger runners.
 
 **Age and finishing times.** The 2025 distributions overlap across age categories. Between 2021 and 2025 senior medians rose in the 10 km and half marathon for both women and men. In the 5 km they fell for senior women and rose for senior men. Small category counts and changes in who finished limit broader interpretation.
 
-**How has performance changed?** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. Only the men’s 5 km required a faster time to reach the fastest 5% in 2025 than in its first recorded edition. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
+**How has performance changed?** Across editions, third-place times tended to get faster in all six fields. Only in the 5 km did the fastest-5% cutoff consistently trend faster for both sexes under the leave-one-edition-out check. Placement at 5:00/km tended to improve in five fields, with the women’s 5 km the exception.
+
+**First versus last edition.** A 5:00/km runner placed closer to the front in 2025 than in the earliest available field for every distance. Only the men’s 5 km required a faster time to reach the fastest 5% in 2025 than in its first recorded edition. At the podium, five of the six distance and sex groups had faster first, second and third places in 2025 than in their first edition. The men’s 10 km had its fastest third place at the start of the archive.
 
 **What might explain it?** In all three distances, more people finished in 2025 than in the first available edition, and the median finisher took longer. One possible explanation is that the race attracted a wider public. Race results record who finished and how long they took. Explaining *why* would require evidence about training, participation motives, footwear, nutrition, weather and course changes. [Comparison of median finishing times](#how-did-the-median-finishing-time-change-from-the-first-edition-to-2025)
 
