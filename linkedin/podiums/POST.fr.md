@@ -1,4 +1,4 @@
-**À Illkirch, peut-on gagner des places à 5 min/km alors que le podium devient plus rapide ?**
+**À la Corrida de Noël d’Illkirch, peut-on gagner des places à 5 min/km alors que le podium devient plus rapide ?**
 
 Sur le **5 km masculin**, le troisième a franchi la ligne en **16 min 07 s en 2009** et en **14 min 53 s en 2025**. Si l’on tient compte des **15 éditions**, le temps du troisième a eu tendance à baisser d’environ **6 secondes par an**. Pourtant, entre ces deux dates, la part des hommes qui ont terminé en moins de **25 minutes** est passée de **62 % à 51 %**.
 
