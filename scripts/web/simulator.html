@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where would you have finished? · Illkirch</title>
+    <meta
+      name="description"
+      content="Find your place in the Corrida de Noël d’Illkirch. Explore 46,410 finish times across the 5 km, 10 km and half marathon, from 2001 to 2025."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Where would you have finished?" />
+    <meta
+      property="og:description"
+      content="Your pace. 24 race dates. Find your place in the Corrida de Noël d’Illkirch."
+    />
+    <meta property="og:url" content="__URL__" />
+    <meta property="og:image" content="__URL__preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A 50-minute 10K would place 608th–609th among 1,752 timed finishers in Illkirch in 2025."
+    />
+    <link rel="canonical" href="__URL__" />
+    <!-- Embedded font license
+__FONT_LICENSE__
+-->
+    <style>
+      @font-face {
+        font-family: Barlow Condensed;
+        src: url(data:font/ttf;base64,__FONT__) format("truetype");
+        font-weight: 700;
+        font-display: swap;
+      }
+      h1,
+      h2,
+      .rank {
+        font-family: "Barlow Condensed", Arial, sans-serif !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em !important;
+      }
+      .chart-wrap canvas,
+      .history-wrap canvas {
+        position: absolute;
+        inset: 0;
+      }
+      :root {
+        --paper: #f4f2eb;
+        --ink: #172238;
+        --muted: #586373;
+        --blue: #243fdf;
+        --orange: #b84017;
+        --line: #d8d9d4;
+        --white: #fffefa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Arial", sans-serif;
+        line-height: 1.5;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select,
+      input {
+        accent-color: var(--blue);
+      }
+      button,
+      a,
+      input,
+      select,
+      summary {
+        touch-action: manipulation;
+      }
+      button,
+      a,
+      summary {
+        cursor: pointer;
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 4px;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 4px;
+      }
+      main,
+      header,
+      footer {
+        max-width: 1180px;
+        margin: auto;
+        padding: 0 40px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 26px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .archive {
+        color: var(--muted);
+      }
+      .intro {
+        padding: 40px 0 30px;
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        align-items: end;
+      }
+      h1 {
+        font-size: clamp(38px, 5.6vw, 72px);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+        max-width: 760px;
+        margin: 0;
+        font-weight: 850;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--blue);
+      }
+      .intro p {
+        max-width: 220px;
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0 0 4px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        border-top: 1px solid var(--line);
+        padding: 21px 0;
+      }
+      .distance {
+        display: flex;
+        gap: 5px;
+        background: #e8e8e0;
+        padding: 5px;
+        border-radius: 9px;
+      }
+      .distance button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 18px;
+        font-weight: 700;
+        border-radius: 5px;
+      }
+      .distance button[aria-pressed="true"] {
+        background: var(--blue);
+        color: white;
+        box-shadow: 0 2px 6px #17223820;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      select {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--white);
+        padding: 9px;
+        color: var(--ink);
+        max-width: 100%;
+      }
+      .edition {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr);
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .simulator {
+        padding: 28px;
+        border-right: 1px solid var(--line);
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      .clock-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .clock-fields label {
+        display: block;
+      }
+      .clock-fields input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font-size: 26px;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        padding: 6px 0;
+      }
+      .range {
+        width: 100%;
+        margin: 23px 0 4px;
+        height: 24px;
+      }
+      .range-labels {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .result {
+        margin: 28px 0 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 23px;
+      }
+      .rank {
+        font-size: clamp(30px, 3.8vw, 46px);
+        font-weight: 800;
+        letter-spacing: -0.055em;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+        color: var(--blue);
+        margin: 6px 0;
+      }
+      .population {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 5px 0 15px;
+      }
+      .percent {
+        font-weight: 700;
+        margin: 0;
+        font-size: 17px;
+      }
+      .explanation {
+        color: var(--muted);
+        font-size: 12px;
+        min-height: 36px;
+        margin-bottom: 0;
+      }
+      .share {
+        background: var(--ink);
+        color: white;
+        width: 100%;
+        padding: 12px 10px;
+        border: 0;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 5px 0;
+        min-height: 18px;
+      }
+      .chart-panel {
+        padding: 28px 28px 18px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .chart-heading {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      .chart-heading p,
+      .section-copy {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 5px 0;
+      }
+      .marker-key {
+        font-size: 12px;
+        color: var(--orange);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .marker-key:before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 20px;
+        background: var(--orange);
+      }
+      .chart-wrap {
+        position: relative;
+        min-width: 0;
+        flex: 1;
+        min-height: 300px;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .tooltip {
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 18px;
+        margin: 5px 0;
+      }
+      .filters {
+        margin: 18px 0 0;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+      }
+      summary {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .filter-fields {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+      }
+      .filter-fields label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .filter-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+      .history {
+        margin: 45px 0 30px;
+      }
+      .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+      .history h2 {
+        font-size: 28px;
+        letter-spacing: -0.045em;
+      }
+      .history-wrap {
+        height: 240px;
+        margin-top: 15px;
+        position: relative;
+      }
+      .history-dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 10px 0;
+      }
+      .history-dates button {
+        font-size: 11px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        padding: 4px 7px;
+        border-radius: 4px;
+      }
+      .history-dates button[aria-pressed="true"] {
+        color: white;
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .method {
+        font-size: 13px;
+        color: var(--muted);
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+      .method p {
+        max-width: 850px;
+      }
+      .method summary {
+        color: var(--ink);
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        padding-bottom: 30px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .error {
+        color: var(--orange);
+        font-size: 12px;
+      }
+      #copyFallback {
+        width: 100%;
+        font-size: 11px;
+        margin-top: 8px;
+      }
+      button:hover {
+        filter: brightness(0.94);
+      }
+      @media (max-width: 800px) {
+        main,
+        header,
+        footer {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+        .intro {
+          padding-top: 28px;
+          display: block;
+        }
+        .intro p {
+          max-width: 100%;
+          margin-top: 16px;
+        }
+        .workspace {
+          grid-template-columns: 280px minmax(0, 1fr);
+        }
+        .simulator,
+        .chart-panel {
+          padding: 20px;
+        }
+        .controls {
+          gap: 15px;
+        }
+        .distance button {
+          padding: 9px 12px;
+        }
+        .marker-key {
+          display: none;
+        }
+      }
+      @media (max-width: 620px) {
+        header {
+          font-size: 10px;
+          padding-top: 18px;
+          padding-bottom: 18px;
+        }
+        .intro {
+          padding-bottom: 22px;
+        }
+        h1 {
+          font-size: 44px;
+        }
+        .intro p {
+          font-size: 13px;
+        }
+        .controls {
+          display: block;
+          padding: 15px 0;
+        }
+        .distance {
+          width: 100%;
+          margin-bottom: 12px;
+        }
+        .distance button {
+          flex: 1;
+        }
+        .edition {
+          justify-content: space-between;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .simulator {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .result {
+          margin-top: 18px;
+          padding-top: 17px;
+        }
+        .rank {
+          font-size: 44px;
+        }
+        .chart-wrap {
+          height: 280px;
+          min-height: 280px;
+        }
+        .history {
+          margin-top: 30px;
+        }
+        .history h2 {
+          font-size: 25px;
+        }
+        footer {
+          display: block;
+        }
+        footer a {
+          display: inline-block;
+          margin-top: 8px;
+        }
+        .filter-fields {
+          display: grid;
+        }
+        .history-wrap {
+          height: 220px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        button {
+          transition:
+            background 0.15s,
+            color 0.15s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Corrida de Noël d’Illkirch</span
+      ><span class="archive">2001—2025</span>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>Your pace.<br /><em>Your place in the race.</em></h1>
+        <p>
+          Where would you have finished?<br />Explore 46,410 finish times from
+          Illkirch’s Christmas race.
+        </p>
+      </section>
+      <section aria-label="Choose your race" class="controls">
+        <div class="distance" role="group" aria-label="Distance">
+          <button data-distance="5" aria-pressed="false">5 km</button
+          ><button data-distance="10" aria-pressed="true">10 km</button
+          ><button data-distance="21" aria-pressed="false">
+            Half marathon
+          </button>
+        </div>
+        <div class="edition">
+          <label for="edition">Race date</label
+          ><select id="edition"></select>
+        </div>
+      </section>
+      <section class="workspace" aria-label="Race simulator">
+        <div class="simulator">
+          <div class="clock-fields">
+            <div>
+              <label for="pace">Your pace · min/km</label
+              ><input
+                id="pace"
+                value="5:00"
+                inputmode="decimal"
+                aria-describedby="inputError"
+              />
+            </div>
+            <div>
+              <label for="finish">Your finish · h:mm:ss</label
+              ><input
+                id="finish"
+                value="50:00"
+                inputmode="decimal"
+                aria-describedby="inputError"
+              />
+            </div>
+          </div>
+          <p id="inputError" class="error" role="alert" hidden></p>
+          <label for="paceSlider" class="eyebrow" hidden>Adjust your pace</label
+          ><input
+            id="paceSlider"
+            class="range"
+            type="range"
+            min="120"
+            max="900"
+            step="1"
+            value="300"
+            aria-label="Adjust your pace"
+          />
+          <div class="range-labels">
+            <span id="rangeMin">2:00/km</span><span>Drag to find your pace</span
+            ><span id="rangeMax">15:00/km</span>
+          </div>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow">Your estimated position</p>
+            <p id="rank" class="rank"></p>
+            <p id="population" class="population"></p>
+            <p id="percent" class="percent"></p>
+            <p id="explanation" class="explanation"></p>
+          </div>
+          <button id="share" class="share">Copy link to this result ↗</button>
+          <p id="shareStatus" class="status" role="status"></p>
+          <input
+            id="copyFallback"
+            readonly
+            aria-label="Result link to copy"
+            hidden
+          />
+        </div>
+        <div class="chart-panel">
+          <div class="chart-heading">
+            <div>
+              <h2>Find yourself in the field</h2>
+              <p id="chartSubtitle"></p>
+            </div>
+            <span class="marker-key" id="markerLabel">Your finish</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas
+              id="histogram"
+              role="img"
+              aria-label="Distribution of finishing times"
+            ></canvas>
+          </div>
+          <p class="tooltip" id="histogramHint">
+            Tap a bar to see its finishing-time range.
+          </p>
+        </div>
+      </section>
+      <details class="filters">
+        <summary>Compare by group</summary>
+        <div class="filter-fields">
+          <label for="sex"
+            >Sex
+            <select id="sex">
+              <option value="">All finishers</option>
+              <option value="F">Women</option>
+              <option value="M">Men</option>
+            </select></label
+          ><label for="category"
+            >Category
+            <select id="category">
+              <option value="">All categories</option>
+            </select></label
+          ><button id="resetFilters" type="button">Reset filters</button>
+        </div>
+        <p class="filter-note">
+          Categories follow the published results. Historical veteran and
+          masters codes may cover different age ranges. Unknown values are
+          included in the overall field.
+        </p>
+      </details>
+      <section class="history">
+        <div class="history-header">
+          <div>
+            <h2>Same pace. A different year.</h2>
+            <p class="section-copy">
+              Your position within each edition’s field. Lower percentages mean
+              closer to the front.
+            </p>
+          </div>
+        </div>
+        <div class="history-wrap">
+          <canvas
+            id="history"
+            role="img"
+            aria-label="Historical position at the selected pace"
+          ></canvas>
+        </div>
+        <p id="historyHint" class="tooltip">
+          Choose a race date below or tap a point to explore that edition.
+        </p>
+        <div
+          id="historyDates"
+          class="history-dates"
+          aria-label="Historical editions"
+        ></div>
+      </section>
+      <details class="method">
+        <summary>About the data & calculations</summary>
+        <p>
+          These are hypothetical positions among ranked finishers with a
+          positive recorded time. The archive contains 46,416 ranked finishes,
+          including six without a valid duration. The simulator uses 46,410
+          timed finishes across 47 races and 24 race dates. An edition’s field
+          includes all ages unless you select a group.
+        </p>
+        <p>
+          Estimated position runs from the number of faster finishers plus one
+          to the number of faster or equally fast finishers plus one. The
+          percentage counts faster finishers and half of those tied, divided by
+          the existing timed field. A smaller percentage is closer to the front.
+          Placing after everyone gives position N + 1.
+        </p>
+        <p>
+          Pace uses the nominal lengths of 5 km, 10 km and 21.0975 km. Times
+          retain centisecond precision. February and December 2016 are separate
+          editions. Historical comparisons use the same published category code
+          and show gaps when it is absent. Categories have changed over time.
+        </p>
+        <p>
+          Source: published Corrida de Noël d’Illkirch results, through 2025.
+          <a
+            href="https://github.com/vidigal88/corrida-de-noel-illkirch/blob/main/STUDY.md"
+            >Read the study and methods</a
+          >.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span
+        >Corrida de Noël d’Illkirch · An independent exploration of the
+        results</span
+      ><a href="https://github.com/vidigal88/corrida-de-noel-illkirch"
+        >Data & code on GitHub ↗</a
+      >
+    </footer>
+    <script id="raceData" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      "use strict";
+      const data = JSON.parse(document.getElementById("raceData").textContent);
+      const $ = (id) => document.getElementById(id);
+      const lengths = { 5: 5, 10: 10, 21: 21.0975 };
+      const names = { 5: "5 km", 10: "10 km", 21: "Half marathon" };
+      const state = {
+        distance: "10",
+        date: "2025-12-07",
+        sex: "",
+        category: "",
+        pace: 300,
+      };
+      const number = (n) => n.toLocaleString("en-GB");
+      const dateLabel = (day) =>
+        new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      function clock(seconds) {
+        const cents = Math.round(seconds * 100),
+          whole = Math.floor(cents / 100),
+          fraction = cents % 100;
+        const hours = Math.floor(whole / 3600),
+          minutes = Math.floor(whole / 60) % 60;
+        return (
+          (hours
+            ? hours + ":" + String(minutes).padStart(2, "0")
+            : String(minutes)) +
+          ":" +
+          String(whole % 60).padStart(2, "0") +
+          (fraction ? "." + String(fraction).padStart(2, "0") : "")
+        );
+      }
+      function parseClock(value) {
+        if (!/^\d+(?::[0-5]\d){1,2}(?:\.\d{1,2})?$/.test(value.trim()))
+          return NaN;
+        return value
+          .trim()
+          .split(":")
+          .reduce((total, part) => total * 60 + Number(part), 0);
+      }
+      function ordinal(n) {
+        const last = n % 100;
+        return (
+          number(n) +
+          (last >= 11 && last <= 13
+            ? "th"
+            : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th")
+        );
+      }
+      function dates() {
+        return [
+          ...new Set(
+            data.filter((r) => r[0] === state.distance).map((r) => r[1]),
+          ),
+        ].sort();
+      }
+      function times(day) {
+        const counts = new Map();
+        for (const r of data) {
+          if (
+            r[0] !== state.distance ||
+            r[1] !== day ||
+            (state.sex && r[2] !== state.sex) ||
+            (state.category && r[3] !== state.category)
+          )
+            continue;
+          for (const [t, n] of r[4]) counts.set(t, (counts.get(t) || 0) + n);
+        }
+        return [...counts].sort((a, b) => a[0] - b[0]);
+      }
+      function placement(values, target) {
+        let total = 0,
+          faster = 0,
+          tied = 0;
+        for (const [time, count] of values) {
+          total += count;
+          if (time < target) faster += count;
+          if (time === target) tied += count;
+        }
+        // Match the study's Decimal rounding, including exact half-to-even ties.
+        const numerator = (2 * faster + tied) * 5000;
+        let hundredths = total ? Math.floor(numerator / total) : 0;
+        const remainder = total ? numerator % total : 0;
+        if (
+          remainder * 2 > total ||
+          (remainder * 2 === total && hundredths % 2 === 1)
+        )
+          hundredths += 1;
+        return {
+          total,
+          faster,
+          tied,
+          first: faster + 1,
+          last: faster + tied + 1,
+          percent: total ? (100 * (faster + tied / 2)) / total : null,
+          percentText: total ? (hundredths / 100).toFixed(2) : "",
+        };
+      }
+      function syncSelectors() {
+        const available = dates();
+        if (!available.includes(state.date)) state.date = available.at(-1);
+        $("edition").replaceChildren(
+          ...available
+            .slice()
+            .reverse()
+            .map((day) => new Option(dateLabel(day), day)),
+        );
+        $("edition").value = state.date;
+        const categories = [
+          ...new Set(
+            data
+              .filter(
+                (r) =>
+                  r[0] === state.distance &&
+                  r[1] === state.date &&
+                  (!state.sex || r[2] === state.sex),
+              )
+              .map((r) => r[3])
+              .filter(Boolean),
+          ),
+        ].sort();
+        if (!categories.includes(state.category)) state.category = "";
+        $("category").replaceChildren(
+          new Option("All categories", ""),
+          ...categories.map((c) => new Option(c, c)),
+        );
+        $("category").value = state.category;
+        $("sex").value = state.sex;
+        document
+          .querySelectorAll("[data-distance]")
+          .forEach((button) =>
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.distance === state.distance),
+            ),
+          );
+      }
+      function target() {
+        return Math.round(state.pace * lengths[state.distance] * 100);
+      }
+      function groupLabel() {
+        return [
+          state.sex ? { F: "Women", M: "Men" }[state.sex] : "All finishers",
+          state.category,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+      }
+      let histogramBars = [],
+        historyPoints = [];
+      function surface(id) {
+        const canvas = $(id),
+          rect = canvas.getBoundingClientRect(),
+          ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+        const ctx = canvas.getContext("2d");
+        ctx.scale(ratio, ratio);
+        ctx.font = "11px Arial";
+        return { canvas, ctx, w: rect.width, h: rect.height };
+      }
+      function text(ctx, value, x, y, align = "left", color = "#586373") {
+        ctx.fillStyle = color;
+        ctx.textAlign = align;
+        ctx.fillText(value, x, y);
+      }
+      function drawHistogram(values) {
+        const { ctx, w, h } = surface("histogram");
+        histogramBars = [];
+        if (!values.length) {
+          text(
+            ctx,
+            "No timed finishers in this group.",
+            w / 2,
+            h / 2,
+            "center",
+          );
+          return;
+        }
+        const left = 38,
+          right = w - 12,
+          top = 46,
+          bottom = h - 38,
+          chosen = target() / 100;
+        const observedMin = values[0][0] / 100,
+          observedMax = values.at(-1)[0] / 100;
+        const binSize = Math.max(
+          30,
+          Math.ceil((observedMax - observedMin) / 24 / 30) * 30,
+        );
+        const low = Math.floor(observedMin / binSize) * binSize,
+          high = Math.max(
+            low + binSize,
+            Math.ceil((observedMax + 0.01) / binSize) * binSize,
+          );
+        const counts = Array(Math.round((high - low) / binSize)).fill(0);
+        for (const [t, n] of values)
+          counts[
+            Math.min(counts.length - 1, Math.floor((t / 100 - low) / binSize))
+          ] += n;
+        const peak = Math.max(...counts),
+          x = (t) => left + ((t - low) / (high - low)) * (right - left),
+          y = (n) => bottom - (n / peak) * (bottom - top);
+        for (let i = 0; i <= 3; i++) {
+          const n = (peak * i) / 3,
+            yy = y(n);
+          ctx.strokeStyle = "#e7e8e3";
+          ctx.beginPath();
+          ctx.moveTo(left, yy);
+          ctx.lineTo(right, yy);
+          ctx.stroke();
+          text(ctx, String(Math.round(n)), left - 7, yy + 4, "right");
+        }
+        counts.forEach((n, i) => {
+          const a = low + i * binSize,
+            b = a + binSize,
+            xx = x(a),
+            width = Math.max(1, x(b) - xx - 3);
+          ctx.fillStyle = "#243fdf";
+          ctx.fillRect(xx + 1, y(n), width, bottom - y(n));
+          histogramBars.push({ x: xx, width: x(b) - xx, a, b, n });
+        });
+        for (let i = 0; i <= 4; i++) {
+          const t = low + ((high - low) * i) / 4;
+          text(
+            ctx,
+            clock(Math.round(t)),
+            x(t),
+            bottom + 20,
+            i === 0 ? "left" : i === 4 ? "right" : "center",
+          );
+        }
+        text(ctx, "Finishers", left, 16);
+        text(ctx, "Finish time", right, h - 2, "right");
+        const marker = x(Math.max(low, Math.min(high, chosen)));
+        ctx.strokeStyle = "#b84017";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(marker, top - 12);
+        ctx.lineTo(marker, bottom);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        const prefix = chosen < low ? "← " : chosen > high ? "→ " : "";
+        text(
+          ctx,
+          prefix + "You · " + clock(chosen),
+          Math.max(left + 60, Math.min(right - 60, marker)),
+          top - 20,
+          "center",
+          "#b84017",
+        );
+        $("histogram").setAttribute(
+          "aria-label",
+          `Distribution of ${number(placement(values, target()).total)} finishers. Your time is ${clock(chosen)}. ${$("explanation").textContent}`,
+        );
+      }
+      function drawHistory() {
+        const { ctx, w, h } = surface("history"),
+          days = dates(),
+          series = days.map((day) => ({
+            day,
+            ...placement(times(day), target()),
+          }));
+        const left = 43,
+          right = w - 15,
+          top = 15,
+          bottom = h - 32,
+          start = Date.parse(days[0]),
+          end = Date.parse(days.at(-1));
+        const x = (day) =>
+            left +
+            ((Date.parse(day) - start) / (end - start || 1)) * (right - left),
+          y = (p) => top + (p / 100) * (bottom - top);
+        for (const p of [0, 25, 50, 75, 100]) {
+          ctx.strokeStyle = "#d8d9d4";
+          ctx.beginPath();
+          ctx.moveTo(left, y(p));
+          ctx.lineTo(right, y(p));
+          ctx.stroke();
+          text(ctx, p + "%", left - 8, y(p) + 4, "right");
+        }
+        ctx.strokeStyle = "#243fdf";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        let active = false;
+        for (const item of series) {
+          if (item.percent === null) {
+            active = false;
+            continue;
+          }
+          if (active) ctx.lineTo(x(item.day), y(item.percent));
+          else ctx.moveTo(x(item.day), y(item.percent));
+          active = true;
+        }
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        historyPoints = series
+          .filter((p) => p.percent !== null)
+          .map((p) => ({ ...p, x: x(p.day), y: y(p.percent) }));
+        for (const p of historyPoints) {
+          ctx.fillStyle = p.day === state.date ? "#b84017" : "#243fdf";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.day === state.date ? 6 : 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const ticks = [
+          days[0],
+          ...days.filter(
+            (d, i) =>
+              i > 0 &&
+              i < days.length - 1 &&
+              i % Math.max(1, Math.ceil(days.length / (w < 500 ? 3 : 6))) === 0,
+          ),
+          days.at(-1),
+        ];
+        for (const day of new Set(ticks))
+          text(ctx, day.slice(0, 4), x(day), h - 8, "center");
+        $("historyDates").replaceChildren(
+          ...series.map((p) => {
+            const b = document.createElement("button");
+            b.textContent = dateLabel(p.day);
+            b.setAttribute("aria-pressed", String(p.day === state.date));
+            b.disabled = p.percent === null;
+            b.title =
+              p.percent === null
+                ? "No timed finishers in this group"
+                : `${p.percentText}% from the front · ${p.total} finishers`;
+            b.addEventListener("click", () => selectDate(p.day));
+            return b;
+          }),
+        );
+        $("history").setAttribute(
+          "aria-label",
+          "Position from the front at " +
+            clock(state.pace) +
+            "/km. " +
+            series
+              .map(
+                (p) =>
+                  dateLabel(p.day) +
+                  ": " +
+                  (p.percent === null ? "no data" : p.percentText + "%"),
+              )
+              .join(". "),
+        );
+      }
+      function render() {
+        const values = times(state.date),
+          r = placement(values, target());
+        $("pace").value = clock(state.pace);
+        $("finish").value = clock(target() / 100);
+        $("paceSlider").min = Math.min(120, Math.floor(state.pace));
+        $("paceSlider").max = Math.max(900, Math.ceil(state.pace));
+        $("paceSlider").value = state.pace;
+        $("rangeMin").textContent = clock(Number($("paceSlider").min)) + "/km";
+        $("rangeMax").textContent = clock(Number($("paceSlider").max)) + "/km";
+        $("paceSlider").setAttribute(
+          "aria-valuetext",
+          clock(state.pace) + " per kilometre",
+        );
+        $("rank").textContent = r.total
+          ? r.first === r.last
+            ? ordinal(r.first)
+            : ordinal(r.first) + "–" + ordinal(r.last)
+          : "No results";
+        $("population").textContent = r.total
+          ? "among " + number(r.total) + " timed finishers"
+          : "";
+        $("percent").textContent = r.total
+          ? r.percentText + "% from the front"
+          : "";
+        $("explanation").textContent = r.total
+          ? `${number(r.faster)} faster · ${number(r.tied)} at the same time. Ties count halfway in the percentage.`
+          : "Choose another group or edition.";
+        $("chartSubtitle").textContent =
+          names[state.distance] +
+          " · " +
+          dateLabel(state.date) +
+          " · " +
+          groupLabel();
+        $("markerLabel").textContent = "Your finish · " + clock(target() / 100);
+        $("histogramHint").textContent =
+          "Tap a bar to see its finishing-time range.";
+        $("historyHint").textContent =
+          "Choose a race date below or tap a point to explore that edition.";
+        drawHistogram(values);
+        drawHistory();
+      }
+      function selectDate(day) {
+        state.date = day;
+        syncSelectors();
+        render();
+      }
+      function readHash() {
+        const p = new URLSearchParams(location.hash.slice(1));
+        if (Object.hasOwn(lengths, p.get("distance")))
+          state.distance = p.get("distance");
+        if (dates().includes(p.get("date"))) state.date = p.get("date");
+        if (["", "F", "M"].includes(p.get("sex"))) state.sex = p.get("sex");
+        state.category = p.get("category") || "";
+        const pace = Number(p.get("pace"));
+        if (Number.isFinite(pace) && pace > 0 && pace <= 86400)
+          state.pace = pace;
+        syncSelectors();
+        render();
+        if (state.sex || state.category)
+          document.querySelector(".filters").open = true;
+      }
+      for (const button of document.querySelectorAll("[data-distance]"))
+        button.addEventListener("click", () => {
+          state.distance = button.dataset.distance;
+          syncSelectors();
+          render();
+        });
+      $("edition").addEventListener("change", () =>
+        selectDate($("edition").value),
+      );
+      for (const id of ["sex", "category"])
+        $(id).addEventListener("change", () => {
+          state[id] = $(id).value;
+          syncSelectors();
+          render();
+        });
+      $("resetFilters").addEventListener("click", () => {
+        state.sex = "";
+        state.category = "";
+        syncSelectors();
+        render();
+      });
+      $("paceSlider").addEventListener("input", () => {
+        state.pace = Number($("paceSlider").value);
+        $("inputError").hidden = true;
+        render();
+      });
+      for (const id of ["pace", "finish"])
+        $(id).addEventListener("change", () => {
+          const seconds = parseClock($(id).value);
+          if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 86400) {
+            $("inputError").textContent =
+              "Enter a positive time up to 24 hours, such as 5:00 or 1:45:29.25.";
+            $("inputError").hidden = false;
+            return;
+          }
+          $("inputError").hidden = true;
+          state.pace =
+            id === "pace" ? seconds : seconds / lengths[state.distance];
+          render();
+        });
+      $("share").addEventListener("click", async () => {
+        const params = new URLSearchParams({
+          distance: state.distance,
+          date: state.date,
+          pace: String(state.pace),
+          sex: state.sex,
+          category: state.category,
+        });
+        const url = "__URL__#" + params;
+        $("copyFallback").hidden = true;
+        try {
+          await navigator.clipboard.writeText(url);
+          $("shareStatus").textContent =
+            "Link copied. Share your place in the race.";
+        } catch {
+          $("copyFallback").value = url;
+          $("copyFallback").hidden = false;
+          $("copyFallback").select();
+          $("shareStatus").textContent = "Select and copy the link below.";
+        }
+      });
+      function pointOnCanvas(event, canvas) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      }
+      $("histogram").addEventListener("pointermove", (event) => {
+        const p = pointOnCanvas(event, $("histogram")),
+          b = histogramBars.find((b) => p.x >= b.x && p.x < b.x + b.width);
+        if (b)
+          $("histogramHint").textContent =
+            `${clock(b.a)} to under ${clock(b.b)} · ${number(b.n)} finishers`;
+      });
+      $("histogram").addEventListener("click", (event) => {
+        const p = pointOnCanvas(event, $("histogram")),
+          b = histogramBars.find((b) => p.x >= b.x && p.x < b.x + b.width);
+        if (b)
+          $("histogramHint").textContent =
+            `${clock(b.a)} to under ${clock(b.b)} · ${number(b.n)} finishers`;
+      });
+      $("history").addEventListener("click", (event) => {
+        const p = pointOnCanvas(event, $("history"));
+        const closest = [...historyPoints].sort(
+          (a, b) =>
+            Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y),
+        )[0];
+        if (closest && Math.hypot(closest.x - p.x, closest.y - p.y) < 30)
+          selectDate(closest.day);
+      });
+      $("history").addEventListener("pointermove", (event) => {
+        const p = pointOnCanvas(event, $("history"));
+        const closest = [...historyPoints].sort(
+          (a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x),
+        )[0];
+        if (closest)
+          $("historyHint").textContent =
+            `${dateLabel(closest.day)} · ${closest.percentText}% from the front · ${number(closest.total)} timed finishers`;
+      });
+      window.addEventListener("hashchange", readHash);
+      let resizeFrame;
+      window.addEventListener("resize", () => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(render);
+      });
+      readHash();
+    </script>
+  </body>
+</html>
