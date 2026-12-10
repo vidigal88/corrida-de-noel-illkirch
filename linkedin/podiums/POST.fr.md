@@ -1,6 +1,6 @@
 **À Illkirch, peut-on gagner des places à 5 min/km alors que le podium devient plus rapide ?**
 
-Sur le **5 km masculin**, le troisième a terminé en **16 min 07 s en 2009**, contre **14 min 53 s en 2025**. Sur les 15 éditions du 5 km masculin entre 2009 et 2025, le chrono du troisième a eu tendance à baisser d’environ 6 secondes par an. Pourtant, un homme qui courait en **25 minutes** se situait plus près de la tête en 2025. En 2009, 62 % des hommes couraient plus vite que lui. En 2025, ils étaient 51 %.
+Sur le **5 km masculin**, le troisième a franchi la ligne en **16 min 07 s en 2009** et en **14 min 53 s en 2025**. Si l’on tient compte des **15 éditions**, le temps du troisième a eu tendance à baisser d’environ **6 secondes par an**. Pourtant, entre ces deux dates, la part des hommes qui ont terminé en moins de **25 minutes** est passée de **62 % à 51 %**.
 
 Sur le **10 km féminin**, on retrouve les deux phénomènes. La troisième place s’est jouée en **38 min 16 s en 2001** et en **36 min 32 s en 2024**, le meilleur chrono à cette place sur les 24 éditions étudiées. Dans ces mêmes éditions, **50 minutes** correspondaient environ aux **31 % de femmes les plus rapides** en 2001, puis aux **16 % les plus rapides** en 2024.
 
