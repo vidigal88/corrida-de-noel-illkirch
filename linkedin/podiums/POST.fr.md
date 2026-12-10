@@ -6,6 +6,8 @@ Sur le **10 km féminin**, on retrouve les deux phénomènes. La troisième plac
 
 Le premier graphique suit les podiums féminins et masculins sur **5 km, 10 km et semi-marathon**. Le second montre où se situait un chrono équivalent à **5 min/km** dans chacun de ces pelotons, édition par édition.
 
+J’ai choisi les questions à explorer et travaillé avec Codex pour écrire les scripts Python, produire les graphiques et affiner l’interprétation des résultats.
+
 [Retrouvez l’étude complète, les analyses par sexe et catégorie d’âge, les données et le code Python sur GitHub.](https://github.com/vidigal88/corrida-de-noel-illkirch/blob/main/STUDY.md)
 
 [Les deux diapositives en PDF](podiums-illkirch.fr.pdf)
